@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <title>科學會管理系統-發佈比賽及活動</title>
+    <!-- FontAwesome CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script src="notification-center.js" defer></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        font-family: "Microsoft JhengHei", "Arial", sans-serif;
+        background: linear-gradient(135deg, #8360c3 0%, #2ebf91 100%);
+      }
+
+      /* 頂部區域 */
+      .header {
+        height: 70px;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 100;
+      }
+
+      .header::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #8360c3 0%, #2ebf91 100%);
+      }
+
+      /* Logo 和標題區域 */
+      .header-left {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .header-left:hover {
+        transform: scale(1.02);
+      }
+
+      .header img.logo {
+        height: 50px;
+        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+        transition: transform 0.3s ease;
+        margin-right: 15px;
+      }
+
+      .header-title {
+        font-size: 24px;
+        font-weight: 300;
+        color: #333;
+        transition: color 0.3s ease;
+      }
+
+      .header-left:hover .header-title {
+        color: #8360c3;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        position: relative;
+      }
+
+      .icon {
+        position: relative;
+        padding: 12px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #8360c3 0%, #2ebf91 100%);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(131, 96, 195, 0.3);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        animation: pulse 2s infinite;
+      }
+
+      .icon:hover {
+        transform: translateY(-3px) scale(1.1);
+        box-shadow: 0 12px 35px rgba(131, 96, 195, 0.5);
+        background: linear-gradient(135deg, #9d7ce6 0%, #3dd5a3 100%);
+      }
+
+      .icon:active {
+        transform: translateY(-1px) scale(1.05);
+        transition: all 0.1s ease;
+      }
+
+      .icon i {
+        font-size: 20px;
+        color: white;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        animation: bellShake 0.5s ease-in-out infinite alternate;
+      }
+
+      .icon::after {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: linear-gradient(135deg, #ff4757 0%, #ff3742 100%);
+        color: white;
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        box-shadow: 0 2px 8px rgba(255, 71, 87, 0.4);
+        border: 2px solid white;
+        animation: bounce 1s ease-in-out infinite;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-3px);
+        }
+        60% {
+          transform: translateY(-2px);
+        }
+      }
+
+      .notification-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: linear-gradient(135deg, #ff4757 0%, #ff6348 100%);
+        color: white;
+        border-radius: 50%;
+        width: 26px;
+        height: 26px;
+        font-size: 12px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        border: 2px solid white;
+        box-shadow: 0 4px 12px rgba(255, 71, 87, 0.5);
+        animation: badgePulse 2s infinite;
+      }
+      .notification-badge.active {
+        display: flex;
+      }
+      @keyframes badgePulse {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 4px 12px rgba(255, 71, 87, 0.5);
+        }
+        50% {
+          transform: scale(1.2);
+          box-shadow: 0 6px 20px rgba(255, 71, 87, 0.8);
+        }
+      }
+      .notification-panel {
+        position: absolute;
+        top: 65px;
+        right: 0;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        display: none;
+        width: 400px;
+        max-height: 550px;
+        z-index: 1001;
+        overflow: hidden;
+        animation: panelFade 0.3s ease;
+        flex-direction: column;
+      }
+      @keyframes panelFade {
+        from {
+          opacity: 0;
+          transform: translateY(-15px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .notification-panel.active {
+        display: flex;
+      }
+      .notification-header {
+        padding: 20px 25px;
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      }
+      .notification-header h3 {
+        font-size: 17px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .notification-header i {
+        font-size: 20px;
+      }
+      .mark-all-read {
+        background: rgba(255, 255, 255, 0.25);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: 7px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+      .mark-all-read:hover {
+        background: rgba(255, 255, 255, 0.35);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-2px);
+      }
+      .notification-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 10px;
+      }
+      .notification-item {
+        padding: 16px;
+        margin-bottom: 8px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        background: #f8f9fa;
+        border-left: 4px solid transparent;
+        position: relative;
+      }
+      .notification-item:hover {
+        background: #f0f1f2;
+        transform: translateX(4px);
+      }
+      .notification-item.unread {
+        background: linear-gradient(135deg, #e8f9f8 0%, #f0fffe 100%);
+        border-left-color: #11998e;
+        box-shadow: 0 2px 8px rgba(17, 153, 142, 0.15);
+      }
+      .notification-item.unread::after {
+        content: "";
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 10px;
+        height: 10px;
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        border-radius: 50%;
+        animation: unreadPulse 2s infinite;
+      }
+      @keyframes unreadPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.2);
+          opacity: 0.8;
+        }
+      }
+      .notification-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 8px;
+      }
+      .notification-item-title {
+        font-weight: 700;
+        color: #333;
+        flex: 1;
+        margin-right: 10px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .notification-type-icon {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        color: white;
+        flex-shrink: 0;
+      }
+      .notification-type-icon.info {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      }
+      .notification-type-icon.warning {
+        background: linear-gradient(135deg, #ff9800 0%, #ffc107 100%);
+      }
+      .notification-item-time {
+        font-size: 12px;
+        color: #999;
+        white-space: nowrap;
+      }
+      .notification-item-message {
+        font-size: 13px;
+        color: #666;
+        line-height: 1.5;
+        margin-bottom: 10px;
+        font-weight: 500;
+      }
+      .notification-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .notification-btn {
+        font-size: 11px;
+        padding: 6px 12px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .notification-btn-read {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        color: white;
+        box-shadow: 0 2px 8px rgba(17, 153, 142, 0.2);
+      }
+      .notification-btn-read:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(17, 153, 142, 0.4);
+      }
+      .notification-btn-clear {
+        background: #ffe8e8;
+        color: #d32f2f;
+        box-shadow: 0 2px 8px rgba(211, 47, 47, 0.1);
+      }
+      .notification-btn-clear:hover {
+        background: #ffcccb;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(211, 47, 47, 0.2);
+      }
+      .empty-notification {
+        padding: 50px 20px;
+        text-align: center;
+        color: #999;
+      }
+      .empty-notification i {
+        font-size: 45px;
+        margin-bottom: 15px;
+        opacity: 0.4;
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .empty-notification p {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .icon-wrapper {
+        position: relative;
+      }
+
+      .avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #8360c3 0%, #2ebf91 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 3px solid #fff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .avatar:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(131, 96, 195, 0.3);
+      }
+
+      .avatar i {
+        font-size: 20px;
+        color: white;
+      }
+
+      /* 下拉選單 */
+      .dropdown {
+        position: absolute;
+        top: 65px;
+        right: 0;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        display: none;
+        min-width: 120px;
+        z-index: 1000;
+        overflow: hidden;
+        animation: dropdownFade 0.3s ease;
+      }
+
+      @keyframes dropdownFade {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .dropdown a {
+        display: flex;
+        align-items: center;
+        padding: 12px 16px;
+        text-decoration: none;
+        color: #333;
+        font-size: 14px;
+        transition: all 0.2s ease;
+      }
+
+      .dropdown a:hover {
+        background: linear-gradient(135deg, #8360c3 0%, #2ebf91 100%);
+        color: white;
+      }
+
+      .dropdown a i {
+        margin-right: 8px;
+        width: 16px;
+      }
+
+      /* 主體區域 */
+      .main {
+        display: flex;
+        height: calc(100% - 70px);
+        gap: 0;
+      }
+
+      .sidebar {
+        width: 280px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 30px 0;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow-y: auto;
+      }
+
+      .sidebar::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(180deg, #8360c3 0%, #2ebf91 100%);
+      }
+
+      .menu {
+        flex: 1;
+        margin-top: 20px;
+      }
+
+      .menu-item {
+        display: block;
+        position: relative;
+      }
+
+      .menu-link {
+        display: flex;
+        align-items: center;
+        padding: 15px 25px;
+        text-decoration: none;
+        color: #555;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+        cursor: pointer;
+      }
+
+      .menu-link:hover {
+        color: #8360c3;
+        background: rgba(131, 96, 195, 0.1);
+        border-left: 4px solid #8360c3;
+        transform: translateX(5px);
+      }
+
+      .menu-link.active {
+        color: #8360c3;
+        background: rgba(131, 96, 195, 0.1);
+        border-left: 4px solid #8360c3;
+        transform: translateX(5px);
+      }
+
+      .menu-link i {
+        margin-right: 12px;
+        width: 20px;
+        font-size: 16px;
+      }
+
+      .menu-arrow {
+        margin-left: auto;
+        font-size: 12px;
+        transition: transform 0.3s ease;
+      }
+
+      .menu-item.expanded .menu-arrow {
+        transform: rotate(180deg);
+      }
+
+      /* 二級選單 */
+      .submenu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background: rgba(131, 96, 195, 0.05);
+      }
+
+      .submenu.show {
+        max-height: 500px;
+      }
+
+      .submenu-item {
+        position: relative;
+      }
+
+      .submenu-link {
+        display: flex;
+        align-items: center;
+        padding: 12px 25px 12px 45px;
+        text-decoration: none;
+        color: #666;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+        cursor: pointer;
+      }
+
+      .submenu-link:hover {
+        color: #8360c3;
+        background: rgba(131, 96, 195, 0.1);
+        border-left: 4px solid #8360c3;
+        transform: translateX(5px);
+      }
+
+      .submenu-link.active {
+        color: #8360c3;
+        background: rgba(131, 96, 195, 0.1);
+        border-left: 4px solid #8360c3;
+        transform: translateX(5px);
+      }
+
+      .submenu-link i {
+        margin-right: 10px;
+        width: 16px;
+        font-size: 14px;
+      }
+
+      /* 內容區域 */
+      .content {
+        flex: 1;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+
+      /* 兩欄版面（與公告頁一致） */
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+      .left-col {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .right-col {
+        position: relative;
+      }
+      .right-sticky {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        height: 100%;
+      }
+      .right-sticky .preview-section:first-child {
+        margin-top: 0;
+      }
+
+      /* 頁面標題 */
+      .page-header {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 30px 40px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .page-title-section h1 {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 10px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+      }
+
+      .page-title-section h1 i {
+        margin-right: 15px;
+        color: #8360c3;
+        font-size: 32px;
+      }
+
+      .page-title-section p {
+        color: #666;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      /* 時間顯示區域 */
+      .time-display {
+        background: linear-gradient(135deg, #8360c3 0%, #2ebf91 100%);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 2px 10px rgba(131, 96, 195, 0.3);
+        white-space: nowrap;
+      }
+
+      .time-display i {
+        font-size: 16px;
+        color: white;
+      }
+
+      /* 成功訊息 */
+      .success-message {
+        background: rgba(46, 213, 115, 0.1);
+        border: 1px solid #2ed573;
+        color: #27ae60;
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        display: none;
+      }
+
+      .success-message i {
+        margin-right: 10px;
+      }
+
+      /* 表單區域 */
+      .activity-form {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        margin-bottom: 30px;
+      }
+
+      .form-section {
+        margin-bottom: 30px;
+      }
+
+      .form-section h3 {
+        font-size: 18px;
+        color: #333;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+      }
+
+      .form-section h3 i {
+        margin-right: 10px;
+        color: #8360c3;
+        font-size: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #444;
+        font-size: 14px;
+      }
+
+      .required::after {
+        content: "*";
+        color: #ff4757;
+        margin-left: 4px;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid #e1e8ed;
+        border-radius: 10px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        background: white;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #8360c3;
+        box-shadow: 0 0 0 3px rgba(131, 96, 195, 0.1);
+        transform: translateY(-1px);
+      }
+
+      .form-group textarea {
+        min-height: 120px;
+        resize: vertical;
+        font-family: inherit;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .form-full {
+        grid-column: 1 / -1;
+      }
+
+      /* 檔案上傳 */
+      .file-upload {
+        border: 2px dashed #e1e8ed;
+        border-radius: 10px;
+        padding: 40px 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        background: #fafbfc;
+      }
+
+      .file-upload:hover {
+        border-color: #8360c3;
+        background: rgba(131, 96, 195, 0.05);
+      }
+
+      .file-upload.dragover {
+        border-color: #8360c3;
+        background: rgba(131, 96, 195, 0.1);
+        transform: scale(1.02);
+      }
+
+      .file-upload i {
+        font-size: 48px;
+        color: #8360c3;
+        margin-bottom: 15px;
+      }
+
+      .file-upload p {
+        color: #666;
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+
+      .file-upload small {
+        color: #999;
+        font-size: 12px;
+      }
+
+      /* 與公告上傳樣式一致：文件列表 */
+      .file-list {
+        margin-top: 15px;
+      }
+      .file-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 15px;
+        background: #fff;
+        border: 1px solid #e1e8ed;
+        border-radius: 8px;
+        margin-bottom: 8px;
+      }
+      .file-info {
+        display: flex;
+        align-items: center;
+      }
+      .file-info i {
+        margin-right: 10px;
+        color: #8360c3;
+      }
+      .remove-file {
+        color: #ff4757;
+        cursor: pointer;
+        padding: 5px;
+        border-radius: 5px;
+        transition: all 0.2s ease;
+      }
+      .remove-file:hover {
+        background: rgba(255, 71, 87, 0.1);
+      }
+
+      /* 複選框 */
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .checkbox-group input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+        margin-right: 8px;
+      }
+
+      /* 按鈕區域 */
+      .form-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 30px;
+        border-top: 1px solid #e1e8ed;
+        margin-top: 30px;
+      }
+
+      .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #8360c3 0%, #2ebf91 100%);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(131, 96, 195, 0.4);
+      }
+
+      .btn-secondary {
+        background: #f8f9fa;
+        color: #666;
+        border: 2px solid #e1e8ed;
+      }
+
+      .btn-secondary:hover {
+        background: #e9ecef;
+        transform: translateY(-1px);
+      }
+
+      .btn-success {
+        background: linear-gradient(135deg, #2ed573 0%, #17a2b8 100%);
+        color: white;
+      }
+      .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(46, 213, 115, 0.4);
+      }
+
+      /* 預覽區塊（比照公告頁風格） */
+      .preview-section {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        margin-top: 24px;
+        display: block;
+      }
+      .preview-section h3 {
+        font-size: 20px;
+        color: #333;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+      }
+      .preview-section h3 i {
+        margin-right: 10px;
+        color: #8360c3;
+      }
+      .activity-preview {
+        border: 1px solid #e1e8ed;
+        border-radius: 15px;
+        padding: 25px;
+        background: #fff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+      .preview-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #8360c3;
+        margin-bottom: 5px;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+      .preview-meta {
+        font-size: 14px;
+        color: #999;
+        margin-bottom: 12px;
+      }
+      .preview-content {
+        line-height: 1.8;
+        color: #999;
+        font-size: 15px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        text-align: center;
+      }
+      .preview-image {
+        width: 100%;
+        max-height: 240px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid #e1e8ed;
+        margin-top: 12px;
+        display: none;
+      }
+
+      /* 媒體預覽 */
+      .media-preview {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .media-thumb {
+        width: 180px;
+        height: 120px;
+        border: 1px solid #e1e8ed;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .media-thumb img {
+        max-width: 100%;
+        max-height: 100%;
+        display: block;
+      }
+      .media-thumb video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .preview-header {
+        display: flex;
+        align-items: center;
+        justify-content: between;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #f1f3f4;
+      }
+
+      /* 草稿列表樣式（沿用公告頁精簡版） */
+      .announcement-list {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .announcement-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        background: #fff;
+        border: 1px solid #e1e8ed;
+        border-radius: 12px;
+        padding: 16px 18px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      }
+      .announcement-info {
+        color: #444;
+      }
+      .announcement-title {
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .announcement-meta {
+        font-size: 12px;
+        color: #777;
+      }
+      .announcement-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .btn-xs {
+        padding: 6px 10px;
+        font-size: 12px;
+        border-radius: 8px;
+      }
+      .btn-edit {
+        background: #f0f0f0;
+        border: 1px solid #ddd;
+        color: #555;
+      }
+      .btn-edit:hover {
+        background: #e9e9e9;
+      }
+      .btn-delete {
+        background: #ffefef;
+        border: 1px solid #f3b2b2;
+        color: #e74c3c;
+      }
+      .btn-delete:hover {
+        background: #ffe3e3;
+      }
+
+      /* 右欄卡片標題（含圖示） */
+      .card-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        color: #333;
+        font-weight: 600;
+      }
+      .card-title i {
+        color: #8360c3;
+      }
+
+      /* 響應式設計 */
+      @media (max-width: 768px) {
+        .main {
+          flex-direction: column;
+        }
+        .sidebar {
+          width: 100%;
+          height: auto;
+        }
+        .content {
+          padding: 20px;
+        }
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+        .right-sticky {
+          position: static;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .form-actions {
+          flex-direction: column;
+          gap: 15px;
+        }
+        .page-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 20px;
+        }
+      }
+
+      /* 滾動條美化 */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #8360c3 0%, #2ebf91 100%);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, #2ebf91 0%, #8360c3 100%);
+      }
+    </style>
+  </head>
+  <body class="sci-page">
+    <!-- 頂部欄 -->
+    <div class="header">
+      <div
+        class="header-left"
+        onclick="location.href='science_club_activity_calendar.html';"
+      >
+        <img src="image/logo1.gif" alt="Logo" class="logo" />
+      </div>
+      <div class="header-right">
+        <div class="icon-wrapper">
+          <div class="icon" id="notificationBell">
+            <i class="fas fa-bell"></i>
+          </div>
+          <div class="notification-badge" id="notificationBadge">0</div>
+        </div>
+        <div class="notification-panel" id="notificationPanel">
+          <div class="notification-header">
+            <h3><i class="fas fa-bell"></i> 通知中心</h3>
+            <button class="mark-all-read">
+              <i class="fas fa-check-double"></i> 全部已讀
+            </button>
+          </div>
+          <div class="notification-list" id="notificationList">
+            <div class="empty-notification">
+              <i class="fas fa-inbox"></i>
+              <p>沒有通知</p>
+            </div>
+          </div>
+        </div>
+        <div class="avatar" id="avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="dropdown" id="dropdown">
+          <a href="login_teacher.html">
+            <i class="fas fa-sign-out-alt"></i>
+            登出
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主區塊 -->
+    <div class="main">
+      <div class="sidebar">
+        <div class="menu">
+          <div class="menu-item">
+            <a href="science_club_activity_calendar.html" class="menu-link">
+              <i class="fas fa-calendar"></i>
+              行事曆
+            </a>
+          </div>
+
+          <div class="menu-item">
+            <a href="science_club_event_album.html" class="menu-link">
+              <i class="fas fa-home"></i>
+              活動相簿
+            </a>
+          </div>
+
+          <div class="menu-item expanded">
+            <div class="menu-link" onclick="toggleMenu(this); return false;">
+              <i class="fas fa-bullhorn"></i>
+              發佈公告/活動/表單
+              <i class="fas fa-chevron-down menu-arrow"></i>
+            </div>
+            <div class="submenu show">
+              <div class="submenu-item">
+                <a
+                  href="science_club_publish_announcement.html"
+                  class="submenu-link"
+                >
+                  <i class="fas fa-bullhorn"></i>
+                  發佈公告
+                </a>
+              </div>
+              <div class="submenu-item">
+                <a
+                  href="science_club_activity_publish.html"
+                  class="submenu-link active"
+                >
+                  <i class="fas fa-plus-circle"></i>
+                  發佈比賽及活動
+                </a>
+              </div>
+              <div class="submenu-item">
+                <a href="science_club_table_publish.html" class="submenu-link">
+                  <i class="fas fa-comment-alt"></i>
+                  發佈活動反饋表單
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <a href="science_club_name_manage.html" class="menu-link">
+              <i class="fas fa-user-edit"></i>
+              報名人員名單管理
+            </a>
+          </div>
+
+          <div class="menu-item">
+            <a href="science_club_statistics.html" class="menu-link">
+              <i class="fas fa-trophy"></i>
+              統計比賽名次
+            </a>
+          </div>
+
+          <div class="menu-item">
+            <a href="science_club_upload_files.html" class="menu-link">
+              <i class="fas fa-upload"></i>
+              開放上傳檔案
+            </a>
+          </div>
+
+          <div class="menu-item">
+            <a href="science_club_request_review.html" class="menu-link">
+              <i class="fas fa-file-signature"></i>
+              請假申請
+            </a>
+          </div>
+
+          <div class="menu-item">
+            <a href="science_club_meeting_records.html" class="menu-link">
+              <i class="fas fa-clipboard"></i>
+              開會紀錄
+            </a>
+          </div>
+
+          <div class="menu-item">
+            <a href="science_club_image_recognition.html" class="menu-link">
+              <i class="fas fa-eye"></i>
+              圖片識別
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- 頁面標題 -->
+        <div class="page-header">
+          <div class="page-title-section">
+            <h1><i class="fas fa-plus-circle"></i>新增活動</h1>
+          </div>
+          <div class="time-display">
+            <i class="fas fa-clock"></i>
+            <span id="timeDisplay">2025年09月24日 星期四 上午10:46:32</span>
+          </div>
+        </div>
+
+        <!-- 成功訊息 -->
+        <div class="success-message" id="successMessage">
+          <i class="fas fa-check-circle"></i>
+          活動發布成功！
+        </div>
+
+        <div class="content-grid">
+          <div class="left-col">
+            <!-- 活動表單 -->
+            <div class="activity-form">
+              <form id="activityForm">
+                <!-- 基本資訊 -->
+                <div class="form-section">
+                  <h3><i class="fas fa-info-circle"></i>基本資訊</h3>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="activityName" class="required"
+                        >活動名稱</label
+                      >
+                      <input
+                        type="text"
+                        id="activityName"
+                        name="activity_name"
+                        placeholder="請輸入活動名稱"
+                        maxlength="15"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-group form-full">
+                    <label for="description" class="required">活動描述</label>
+                    <textarea
+                      id="description"
+                      name="description"
+                      placeholder="請詳細描述活動內容、目標對象、注意事項等..."
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+
+                <!-- 時間設定 -->
+                <div class="form-section">
+                  <h3><i class="fas fa-calendar-alt"></i>時間設定</h3>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="startDate" class="required">開始日期</label>
+                      <input
+                        type="date"
+                        id="startDate"
+                        name="start_date"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="endDate" class="required">結束日期</label>
+                      <input type="date" id="endDate" name="end_date" required />
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="startTime" class="required">開始時間</label>
+                      <input
+                        type="time"
+                        id="startTime"
+                        name="startTime"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="endTime" class="required">結束時間</label>
+                      <input type="time" id="endTime" name="endTime" required />
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="registrationDeadline" class="required"
+                        >報名截止日期</label
+                      >
+                      <input
+                        type="date"
+                        id="registrationDeadline"
+                        name="registration_end"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="maxParticipants" class="required"
+                        >參加人數上限</label
+                      >
+                      <input
+                        type="number"
+                        id="maxParticipants"
+                        name="max_participants"
+                        min="1"
+                        placeholder="請輸入人數上限"
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 地點與聯絡 -->
+                <div class="form-section">
+                  <h3><i class="fas fa-map-marker-alt"></i>地點</h3>
+
+                  <div class="form-group form-full">
+                    <label for="location" class="required">活動地點</label>
+                    <input
+                      type="text"
+                      id="location"
+                      name="location"
+                      placeholder="請輸入活動地點"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <!-- 活動圖片 -->
+                <div class="form-section">
+                  <h3><i class="fas fa-image"></i>活動圖片</h3>
+
+                  <div class="form-group">
+                    <label for="activityFiles">上傳附件</label>
+                    <div class="file-upload" id="fileUpload">
+                      <i class="fas fa-cloud-upload-alt"></i>
+                      <p>拖放檔案至此處或點擊選擇檔案</p>
+                      <small>支援圖片、PDF、Word 等格式，單檔最大 10MB</small>
+                      <input
+                        type="file"
+                        id="activityFiles"
+                        name="activityFiles"
+                        multiple
+                        style="display: none"
+                      />
+                    </div>
+                    <div class="file-list" id="fileList"></div>
+                  </div>
+                </div>
+
+                <!-- 通知設定 -->
+                <div class="form-section">
+                  <h3><i class="fas fa-bell"></i>通知設定</h3>
+
+                  <div class="checkbox-group">
+                    <input
+                      type="checkbox"
+                      id="emailNotify"
+                      name="emailNotify"
+                      checked
+                    />
+                    <label for="emailNotify">發送電子郵件通知</label>
+                  </div>
+
+                  <div class="checkbox-group">
+                    <input
+                      type="checkbox"
+                      id="pushNotify"
+                      name="pushNotify"
+                      checked
+                    />
+                    <label for="pushNotify">推送即時通知</label>
+                  </div>
+                </div>
+
+                <!-- 按鈕區域 -->
+                <div class="form-actions">
+                  <div>
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      onclick="clearForm()"
+                    >
+                      <i class="fas fa-eraser"></i>清空表單
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      onclick="saveAsDraft()"
+                    >
+                      <i class="fas fa-save"></i>儲存草稿
+                    </button>
+                  </div>
+                  <div>
+                    <button
+                      type="button"
+                      class="btn btn-success"
+                      onclick="previewActivity()"
+                    >
+                      <i class="fas fa-eye"></i>預覽
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                      <i class="fas fa-paper-plane"></i>發布活動
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="right-col">
+            <div class="right-sticky">
+              <!-- 預覽區域 -->
+              <div class="preview-section" id="previewSection">
+                <h3><i class="fas fa-eye"></i>公告預覽</h3>
+                <div class="activity-preview">
+                  <div class="preview-header">
+                    <div>
+                      <div class="preview-title" id="previewTitle">
+                        活動名稱
+                      </div>
+                      <div class="preview-meta" id="previewMeta">
+                        日期與時間將顯示於此
+                      </div>
+                    </div>
+                  </div>
+                  <div class="preview-content" id="previewContent">
+                    活動描述將顯示於此...
+                  </div>
+                  <div class="media-preview" id="mediaPreview"></div>
+                </div>
+              </div>
+
+              <!-- 草稿箱 -->
+              <div class="preview-section" id="draftSection">
+                <h3><i class="fas fa-box-archive"></i>草稿箱</h3>
+                <div id="draftList" class="announcement-list"></div>
+              </div>
+
+              <!-- 已發佈活動 -->
+              <div class="preview-section">
+                <h3><i class="fas fa-list"></i>已發佈活動</h3>
+                <div id="publishedList" class="announcement-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      // 更新時間顯示
+      function updateTime() {
+        const now = new Date();
+
+        const options = {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          weekday: "long",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true,
+        };
+
+        let timeString = now.toLocaleDateString("zh-TW", options);
+        timeString = timeString
+          .replace(/(\d{4})\/(\d{1,2})\/(\d{1,2})/, "$1年$2月$3日")
+          .replace(/\s+/g, " ");
+
+        document.getElementById("timeDisplay").textContent = timeString;
+      }
+
+      // 頁面載入後立即執行
+      document.addEventListener("DOMContentLoaded", function () {
+        updateTime();
+        setInterval(updateTime, 1000);
+        // 初始化右側清單空狀態
+        renderActivityDrafts();
+        renderPublishedActivities();
+        // 初始化字數計數
+        initActivityCharCounters();
+      });
+
+      // 選單控制
+      function toggleMenu(element) {
+        const menuItem = element.parentElement;
+        const submenu = menuItem.querySelector(".submenu");
+        const isExpanded = menuItem.classList.contains("expanded");
+
+        document.querySelectorAll(".menu-item").forEach((item) => {
+          if (item !== menuItem) {
+            item.classList.remove("expanded");
+            const otherSubmenu = item.querySelector(".submenu");
+            if (otherSubmenu) {
+              otherSubmenu.classList.remove("show");
+            }
+          }
+        });
+
+        if (isExpanded) {
+          menuItem.classList.remove("expanded");
+          submenu.classList.remove("show");
+        } else {
+          menuItem.classList.add("expanded");
+          submenu.classList.add("show");
+        }
+      }
+
+      // 圖片上傳處理
+      const fileUpload = document.getElementById("fileUpload");
+      const fileInput = document.getElementById("activityFiles");
+      const fileList = document.getElementById("fileList");
+      let uploadedFiles = [];
+
+      fileUpload.addEventListener("click", () => fileInput.click());
+
+      fileUpload.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        fileUpload.classList.add("dragover");
+      });
+
+      fileUpload.addEventListener("dragleave", () => {
+        fileUpload.classList.remove("dragover");
+      });
+
+      fileUpload.addEventListener("drop", (e) => {
+        e.preventDefault();
+        fileUpload.classList.remove("dragover");
+        handleFiles(e.dataTransfer.files);
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        handleFiles(e.target.files);
+      });
+
+      function handleFiles(files) {
+        Array.from(files).forEach((file) => {
+          if (file.size <= 10 * 1024 * 1024) {
+            uploadedFiles.push(file);
+            addFileToList(file);
+          } else {
+            alert(`檔案 ${file.name} 超過 10MB 限制`);
+          }
+        });
+      }
+
+      function addFileToList(file) {
+        const item = document.createElement("div");
+        item.className = "file-item";
+        item.innerHTML = `
+          <div class="file-info">
+            <i class="fas fa-file"></i>
+            <span>${file.name} (${formatFileSize(file.size)})</span>
+          </div>
+          <i class="fas fa-times remove-file" onclick="removeFile('${
+            file.name
+          }', this)"></i>
+        `;
+        fileList.appendChild(item);
+      }
+
+      function removeFile(fileName, el) {
+        uploadedFiles = uploadedFiles.filter((f) => f.name !== fileName);
+        el.parentElement.remove();
+      }
+
+      function formatFileSize(bytes) {
+        if (bytes === 0) return "0 Bytes";
+        const k = 1024;
+        const sizes = ["Bytes", "KB", "MB", "GB"];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+      }
+
+      // 媒體預覽功能（與公告頁一致）
+      function updateMediaPreview() {
+        const container = document.getElementById("mediaPreview");
+        if (!container) return;
+        container.innerHTML = "";
+
+        const imagePreviewEl = document.getElementById("imagePreview");
+        if (imagePreviewEl) {
+          const src = imagePreviewEl.getAttribute("src");
+          if (src) {
+            const wrapper = document.createElement("div");
+            wrapper.className = "media-thumb";
+            const img = document.createElement("img");
+            img.src = src;
+            wrapper.appendChild(img);
+            container.appendChild(wrapper);
+          }
+        }
+      }
+
+      // 預覽功能（與公告頁一致的體驗）
+      function previewActivity() {
+        const name =
+          document.getElementById("activityName").value || "活動名稱";
+          const type =
+          document.getElementById("activityType").value || "活動名稱";
+        const desc = document.getElementById("description").value || "";
+        const sDate = document.getElementById("startDate").value;
+        const eDate = document.getElementById("endDate").value;
+        const sTime = document.getElementById("startTime").value;
+        const eTime = document.getElementById("endTime").value;
+        const regDeadline = document.getElementById(
+          "registrationDeadline"
+        ).value;
+        const metaParts = [];
+        if (sDate) metaParts.push(`開始：${sDate} ${sTime || ""}`.trim());
+        if (eDate) metaParts.push(`結束：${eDate} ${eTime || ""}`.trim());
+        if (regDeadline) metaParts.push(`報名截止：${regDeadline}`.trim());
+
+        document.getElementById("previewTitle").textContent = name;
+        document.getElementById("previewMeta").textContent =
+          metaParts.join("  |  ");
+        document.getElementById("previewContent").textContent = desc;
+
+        // 更新媒體預覽
+        updateMediaPreview();
+
+        const section = document.getElementById("previewSection");
+        section.style.display = "block";
+        section.scrollIntoView({ behavior: "smooth" });
+      }
+
+      // 日期驗證
+      document
+        .getElementById("startDate")
+        .addEventListener("change", function () {
+          const startDate = this.value;
+          const endDateInput = document.getElementById("endDate");
+          const regDeadlineInput = document.getElementById(
+            "registrationDeadline"
+          );
+
+          endDateInput.min = startDate;
+          regDeadlineInput.max = startDate;
+
+          if (endDateInput.value && endDateInput.value < startDate) {
+            endDateInput.value = startDate;
+          }
+
+          if (regDeadlineInput.value && regDeadlineInput.value > startDate) {
+            regDeadlineInput.value = startDate;
+          }
+        });
+
+      // 時間驗證
+      document
+        .getElementById("endTime")
+        .addEventListener("change", function () {
+          const startDate = document.getElementById("startDate").value;
+          const endDate = document.getElementById("endDate").value;
+          const startTime = document.getElementById("startTime").value;
+          const endTime = this.value;
+
+          if (startDate === endDate && startTime && endTime <= startTime) {
+            alert("在同一天中，結束時間必須晚於開始時間");
+            this.value = "";
+          }
+        });
+
+      // 表單提交處理
+      document
+        .getElementById("activityForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          // 基本驗證
+          const startDate = document.getElementById("startDate").value;
+          const endDate = document.getElementById("endDate").value;
+          const startTime = document.getElementById("startTime").value;
+          const endTime = document.getElementById("endTime").value;
+          const regDeadline = document.getElementById(
+            "registrationDeadline"
+          ).value;
+
+          if (endDate < startDate) {
+            alert("結束日期不能早於開始日期");
+            return;
+          }
+
+          if (startDate === endDate && endTime <= startTime) {
+            alert("在同一天中，結束時間必須晚於開始時間");
+            return;
+          }
+
+          if (regDeadline > startDate) {
+            alert("報名截止日期不能晚於活動開始日期");
+            return;
+          }
+          
+          // 【新增】檢查是否為編輯模式
+          const activityForm = document.getElementById("activityForm");
+          const editingActivityId = activityForm.dataset.editingActivityId;
+          const isEditing = editingActivityId && editingActivityId !== '';
+          
+          // 準備表單數據
+          const formData = new FormData();
+          
+          // 根據編輯模式選擇不同的action
+          if (isEditing) {
+            formData.append("action", "update_activity");
+            formData.append("activity_id", editingActivityId);
+          } else {
+            formData.append("action", "add_activity");
+          }
+          
+          formData.append("activity_name", document.getElementById("activityName").value);
+          formData.append("activity_type", "activity"); // 默認值，因為表單中沒有此字段
+          formData.append("description", document.getElementById("description").value);
+          formData.append("start_date", startDate);
+          formData.append("end_date", endDate);
+          formData.append("registration_start", startDate); // 使用開始日期作為報名開始日期
+          formData.append("registration_end", regDeadline);
+          formData.append("modify_deadline", null); // 默認值，因為表單中沒有此字段
+          formData.append("max_participants", document.getElementById("maxParticipants").value || null);
+          formData.append("location", document.getElementById("location").value);
+          formData.append("requirements", null); // 默認值，因為表單中沒有此字段
+          formData.append("status", "published"); // 【新增】設定狀態為已發佈
+
+
+          // 提交到後端 API
+          try {
+            console.log("送出表單：", ...formData.entries());
+            for (let [k, v] of formData.entries()) {
+              console.log(k, v);
+            }
+            const response = await fetch('api.php', {
+              method: 'POST',
+              body: formData
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+              // 顯示成功訊息
+              const successMessage = document.getElementById("successMessage");
+              if (successMessage) {
+                successMessage.textContent = isEditing ? "✅ 活動更新成功！" : "✅ 活動發布成功！";
+                successMessage.style.display = "block";
+              }
+
+          // 【新增】重新載入已發佈活動列表
+          loadPublishedActivitiesFromAPI();
+
+          // 清除編輯狀態
+          if (activityForm) {
+            delete activityForm.dataset.editingActivityId;
+            delete activityForm.dataset.editingIndex;
+          }
+
+          // 恢復按鈕文字
+          const submitBtn = document.querySelector("#activityForm .btn-primary");
+          if (submitBtn) {
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i>發布活動';
+          }
+
+          // 滾動到已發佈活動區塊
+          const publishedSection = document.querySelector(
+            ".preview-section:last-child"
+          );
+          if (publishedSection) {
+            publishedSection.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+
+          // 清空表單
+              document.getElementById("activityForm").reset();
+
+          // 3秒後隱藏成功訊息
+          setTimeout(() => {
+            if (successMessage) successMessage.style.display = "none";
+          }, 3000);
+          } else {
+              alert('❌ 發布失敗: ' + result.message);
+            }
+          } catch (error) {
+            console.error('提交錯誤:', error);
+            alert('❌ 提交時發生錯誤');
+          }
+        });
+
+      // 右側已發佈活動清單
+      let publishedActivities = [];
+      function renderPublishedActivities() {
+        const list = document.getElementById("publishedList");
+        if (!list) return;
+        if (publishedActivities.length === 0) {
+          list.innerHTML =
+            '<div style="color:#999; text-align:center; padding:12px;">目前沒有活動</div>';
+          return;
+        }
+        list.innerHTML = "";
+        publishedActivities.forEach((a, idx) => {
+          const card = document.createElement("div");
+          card.className = "announcement-card";
+          const meta = [
+            a.startDate
+              ? `開始：${a.startDate} ${a.startTime || ""}`.trim()
+              : "",
+            a.endDate ? `結束：${a.endDate} ${a.endTime || ""}`.trim() : "",
+          ]
+            .filter(Boolean)
+            .join("  |  ");
+          card.innerHTML = `
+            <div class="announcement-info">
+              <div class="announcement-title">${a.title}</div>
+              <div class="announcement-meta">發布時間：${
+                a.publishDate || new Date().toLocaleString("zh-TW")
+              }</div>
+            </div>
+            <div class="announcement-actions">
+              <button class="btn btn-xs btn-edit" onclick="editPublishedActivity(${idx})"><i class="fas fa-edit"></i> 編輯</button>
+              <button class="btn btn-xs btn-delete" onclick="deletePublishedActivity(${idx})"><i class="fas fa-trash"></i> 刪除</button>
+            </div>`;
+          list.appendChild(card);
+        });
+      }
+      function addPublishedActivity(a) {
+        publishedActivities.unshift(a);
+        renderPublishedActivities();
+
+        // 同步到 localStorage，供名單管理頁面使用
+        try {
+          localStorage.setItem(
+            "sc_published_activities",
+            JSON.stringify(publishedActivities)
+          );
+        } catch (error) {
+          console.error("儲存已發佈活動時發生錯誤:", error);
+        }
+      }
+      async function deletePublishedActivity(i) {
+        const activity = publishedActivities[i];
+        if (!confirm(`確定刪除活動「${activity.title}」嗎？`)) return;
+        
+        // 如果有activity_id，則調用API刪除
+        if (activity.id) {
+          try {
+            const formData = new FormData();
+            formData.append('action', 'delete_activity');
+            formData.append('activity_id', activity.id);
+            
+            const response = await fetch('api.php', {
+              method: 'POST',
+              body: formData
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+              alert("✅ 活動已刪除");
+              // 重新載入列表
+              loadPublishedActivitiesFromAPI();
+            } else {
+              alert('❌ 刪除失敗: ' + result.message);
+            }
+          } catch (error) {
+            console.error('刪除錯誤:', error);
+            alert('❌ 刪除時發生錯誤');
+          }
+        } else {
+          // 如果沒有ID，從前端數組刪除（向後兼容）
+          publishedActivities.splice(i, 1);
+          renderPublishedActivities();
+          alert("✅ 活動已刪除");
+        }
+      }
+
+      function editPublishedActivity(i) {
+        const activity = publishedActivities[i];
+        if (!activity) return;
+
+        // 帶入表單
+        document.getElementById("activityName").value = activity.title || "";
+        document.getElementById("startDate").value = activity.startDate || "";
+        document.getElementById("endDate").value = activity.endDate || "";
+        document.getElementById("startTime").value = activity.startTime || "";
+        document.getElementById("endTime").value = activity.endTime || "";
+        document.getElementById("location").value = activity.location || "";
+        document.getElementById("maxParticipants").value = activity.maxParticipants || "";
+        document.getElementById("description").value = activity.description || "";
+
+        // 儲存正在編輯的活動資訊
+        const activityForm = document.getElementById("activityForm");
+        if (activityForm) {
+          activityForm.dataset.editingActivityId = activity.id || '';
+          activityForm.dataset.editingIndex = i;
+        }
+
+        // 變更送出按鈕文字
+        const submitBtn = document.querySelector("#activityForm .btn-primary");
+        if (submitBtn)
+          submitBtn.innerHTML = '<i class="fas fa-save"></i>儲存修改';
+
+        // 捲動到表單頂部
+        document
+          .getElementById("activityForm")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+
+        // 顯示預覽
+        previewActivity();
+      }
+
+      // 清空表單
+      function clearForm() {
+        if (confirm("確定要清空表單嗎？此操作無法復原。")) {
+          document.getElementById("activityForm").reset();
+          // 重置已上傳檔案列表
+          uploadedFiles = [];
+          if (fileList) fileList.innerHTML = "";
+          fileUpload.querySelector("p").textContent =
+            "拖放檔案至此處或點擊選擇檔案";
+          fileUpload.querySelector("p").style.color = "#666";
+        }
+      }
+
+      // 儲存草稿
+      function saveAsDraft() {
+        const draftData = {
+          activityName: document.getElementById("activityName").value,
+          activityType: document.getElementById("activityType").value,
+          description: document.getElementById("description").value,
+          startDate: document.getElementById("startDate").value,
+          endDate: document.getElementById("endDate").value,
+          startTime: document.getElementById("startTime").value,
+          endTime: document.getElementById("endTime").value,
+          location: document.getElementById("location").value,
+          maxParticipants: document.getElementById("maxParticipants").value,
+          registrationDeadline: document.getElementById("registrationDeadline")
+            .value,
+          emailNotify: document.getElementById("emailNotify").checked,
+          pushNotify: document.getElementById("pushNotify").checked,
+        };
+
+        const drafts = loadActivityDrafts();
+        const id = Date.now();
+        drafts.unshift({
+          id,
+          ...draftData,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+        });
+        saveActivityDrafts(drafts);
+        renderActivityDrafts();
+        alert("草稿已儲存！");
+      }
+
+      // 活動草稿：localStorage 管理
+      const ACTIVITY_DRAFTS_KEY = "sc_activity_drafts";
+      function loadActivityDrafts() {
+        try {
+          const raw = localStorage.getItem(ACTIVITY_DRAFTS_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+      function saveActivityDrafts(list) {
+        localStorage.setItem(ACTIVITY_DRAFTS_KEY, JSON.stringify(list));
+      }
+      function renderActivityDrafts() {
+        const container = document.getElementById("draftList");
+        if (!container) return;
+        const drafts = loadActivityDrafts();
+        if (drafts.length === 0) {
+          container.innerHTML =
+            '<div style="color:#999; text-align:center; padding:12px;">目前沒有草稿</div>';
+          return;
+        }
+        container.innerHTML = "";
+        drafts.forEach((d) => {
+          const card = document.createElement("div");
+          card.className = "announcement-card";
+          card.innerHTML = `
+            <div class="announcement-info">
+              <div class="announcement-title">${
+                d.activityName || "未命名草稿"
+              }</div>
+              <div class="announcement-meta">更新時間：${new Date(
+                d.updatedAt
+              ).toLocaleString("zh-TW")}</div>
+            </div>
+            <div class="announcement-actions">
+              <button class="btn btn-xs btn-success" onclick="publishActivityDraft(${
+                d.id
+              })"><i class=\"fas fa-paper-plane\"></i> 發佈</button>
+              <button class="btn btn-xs btn-edit" onclick="editActivityDraft(${
+                d.id
+              })"><i class=\"fas fa-edit\"></i> 修改</button>
+              <button class="btn btn-xs btn-delete" onclick="deleteActivityDraft(${
+                d.id
+              })"><i class=\"fas fa-trash\"></i> 刪除</button>
+            </div>`;
+          container.appendChild(card);
+        });
+      }
+      function publishActivityDraft(id) {
+        const drafts = loadActivityDrafts();
+        const d = drafts.find((x) => x.id === id);
+        if (!d) return;
+
+        // 直接發佈草稿，不帶回表單
+        const newActivity = {
+          title: d.activityName || "未命名活動",
+          startDate: d.startDate || "",
+          startTime: d.startTime || "",
+          endDate: d.endDate || "",
+          endTime: d.endTime || "",
+          publishDate: new Date().toLocaleString("zh-TW"),
+        };
+
+        // 加入已發佈活動清單
+        addPublishedActivity(newActivity);
+
+        // 從草稿箱移除
+        const filtered = drafts.filter((x) => x.id !== id);
+        saveActivityDrafts(filtered);
+        renderActivityDrafts();
+
+        // 顯示成功訊息
+        const successMessage = document.getElementById("successMessage");
+        successMessage.style.display = "block";
+
+        // 滾動到已發佈活動區塊
+        const publishedSection = document.querySelector(
+          ".preview-section:last-child"
+        );
+        if (publishedSection) {
+          publishedSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }
+
+        // 3秒後隱藏成功訊息
+        setTimeout(() => {
+          successMessage.style.display = "none";
+        }, 3000);
+      }
+      function editActivityDraft(id) {
+        const drafts = loadActivityDrafts();
+        const d = drafts.find((x) => x.id === id);
+        if (!d) return;
+        document.getElementById("activityName").value = d.activityName || "";
+        document.getElementById("description").value = d.description || "";
+        document.getElementById("startDate").value = d.startDate || "";
+        document.getElementById("endDate").value = d.endDate || "";
+        document.getElementById("startTime").value = d.startTime || "";
+        document.getElementById("endTime").value = d.endTime || "";
+        document.getElementById("location").value = d.location || "";
+        document.getElementById("maxParticipants").value =
+          d.maxParticipants || "";
+        document.getElementById("registrationDeadline").value =
+          d.registrationDeadline || "";
+        document.getElementById("emailNotify").checked = !!d.emailNotify;
+        document.getElementById("pushNotify").checked = !!d.pushNotify;
+        document
+          .getElementById("activityForm")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      function deleteActivityDraft(id) {
+        if (!confirm("確定刪除此草稿嗎？")) return;
+        const drafts = loadActivityDrafts();
+        const filtered = drafts.filter((x) => x.id !== id);
+        saveActivityDrafts(filtered);
+        renderActivityDrafts();
+        alert("草稿已刪除");
+      }
+
+      // 與公告頁一致的字數計數邏輯
+      const nameInput = document.getElementById("activityName");
+      const descTextarea = document.getElementById("description");
+      function initActivityCharCounters() {
+        if (nameInput && !document.getElementById("activityNameCount")) {
+          const el = document.createElement("small");
+          el.id = "activityNameCount";
+          el.style.color = "#999";
+          el.style.fontSize = "12px";
+          el.textContent = "0/15 字";
+          nameInput.parentNode.appendChild(el);
+        }
+        if (descTextarea && !document.getElementById("activityDescCount")) {
+          const el = document.createElement("small");
+          el.id = "activityDescCount";
+          el.style.color = "#999";
+          el.style.fontSize = "12px";
+          el.textContent = "0 字";
+          descTextarea.parentNode.appendChild(el);
+        }
+      }
+      if (nameInput) {
+        nameInput.addEventListener("input", function () {
+          const countEl = document.getElementById("activityNameCount");
+          if (countEl) countEl.textContent = this.value.length + "/15 字";
+          if (this.value.length > 15) {
+            if (countEl) countEl.style.color = "#ff4757";
+          } else {
+            if (countEl) countEl.style.color = "#999";
+          }
+        });
+      }
+      if (descTextarea) {
+        descTextarea.addEventListener("input", function () {
+          const countEl = document.getElementById("activityDescCount");
+          if (countEl) countEl.textContent = this.value.length + " 字";
+          if (this.value.length > 1000) {
+            if (countEl) countEl.style.color = "#ff4757";
+          } else {
+            if (countEl) countEl.style.color = "#999";
+          }
+        });
+      }
+
+      // 設定最小日期為今天
+      window.addEventListener("load", function () {
+        const today = new Date().toISOString().split("T")[0];
+        document.getElementById("startDate").min = today;
+        document.getElementById("endDate").min = today;
+        document.getElementById("registrationDeadline").min = today;
+        renderActivityDrafts();
+
+        // 【註解掉】原本從 localStorage 讀取
+        // try {
+        //   const existingActivities = JSON.parse(
+        //     localStorage.getItem("sc_published_activities") || "[]"
+        //   );
+        //   publishedActivities = existingActivities;
+        //   renderPublishedActivities();
+        // } catch (error) {
+        //   console.error("載入已發佈活動時發生錯誤:", error);
+        // }
+
+        // 【新增】從API載入已發佈活動
+        loadPublishedActivitiesFromAPI();
+      });
+
+      // ========== 新增：從API載入已發佈活動 ==========
+      async function loadPublishedActivitiesFromAPI() {
+        try {
+          const response = await fetch('api.php?action=get_activities&status=published');
+          const result = await response.json();
+          
+          if (result.success && result.data) {
+            // 將API資料轉換為前端格式
+            publishedActivities = result.data.map(item => ({
+              id: item.activity_id,
+              title: item.activity_name || '未命名活動',
+              description: item.description || '',
+              startDate: item.start_date || '',
+              endDate: item.end_date || '',
+              startTime: item.start_date ? item.start_date.split(' ')[1] : '',
+              endTime: item.end_date ? item.end_date.split(' ')[1] : '',
+              location: item.location || '',
+              maxParticipants: item.max_participants || '',
+              publishDate: item.created_at ? new Date(item.created_at).toLocaleString('zh-TW') : ''
+            }));
+            
+            // 渲染活動列表
+            renderPublishedActivities();
+            console.log('✅ 成功從API載入', publishedActivities.length, '個已發佈活動');
+          }
+        } catch (error) {
+          console.error('❌ 載入已發佈活動時發生錯誤:', error);
+          // 如果API載入失敗，顯示空列表
+          publishedActivities = [];
+          renderPublishedActivities();
+        }
+      }
+      // ========== 新增結束 ==========
+    </script>
+  </body>
+</html>
