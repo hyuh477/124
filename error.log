@@ -1,0 +1,500 @@
+[02-Nov-2025 22:16:04 Asia/Taipei] === 開始修改報名流程 ===
+[02-Nov-2025 22:16:04 Asia/Taipei] Session account: student001
+[02-Nov-2025 22:16:04 Asia/Taipei] Session student_name: not set
+[02-Nov-2025 22:16:04 Asia/Taipei] POST data: Array
+(
+)
+
+[02-Nov-2025 22:16:04 Asia/Taipei] GET data: Array
+(
+    [action] => update_registration
+)
+
+[02-Nov-2025 22:16:04 Asia/Taipei] JSON input: Array
+(
+    [id] => 291
+    [name] => 喵喵
+    [email] => xingyingpan412@gmail.com
+)
+
+[02-Nov-2025 22:16:04 Asia/Taipei] 解析後的數據 - id: 291, name: '喵喵', class: '', email: 'xingyingpan412@gmail.com'
+[02-Nov-2025 22:16:04 Asia/Taipei] 找到報名記錄: Array
+(
+    [registration_id] => 291
+    [activity_id] => 107
+    [student_number] => student001
+    [student_name] => AAA
+    [student_class] => 資一忠
+    [registration_time] => 2025-10-24 12:06:28
+    [modified_time] => 
+    [status] => registered
+    [notes] => 
+    [modify_deadline] => 2025-11-22 23:59:59
+    [activity_name] => Arduino 機器人工作坊
+)
+
+[02-Nov-2025 22:16:04 Asia/Taipei] 通過截止日期檢查 - 截止: 2025-11-22 23:59, 現在: 2025-11-02 22:16
+[02-Nov-2025 22:16:04 Asia/Taipei] 將更新姓名: AAA -> 喵喵
+[02-Nov-2025 22:16:04 Asia/Taipei] 執行 SQL: UPDATE registrations SET student_name = ?, modified_time = NOW() WHERE registration_id = ?
+[02-Nov-2025 22:16:04 Asia/Taipei] 參數值: Array
+(
+    [0] => 喵喵
+    [1] => 291
+)
+
+[02-Nov-2025 22:16:04 Asia/Taipei] 更新結果: 成功
+[02-Nov-2025 22:16:04 Asia/Taipei] 影響行數: 1
+[02-Nov-2025 22:16:04 Asia/Taipei] 修改成功！更新內容: 姓名: AAA -> 喵喵
+[02-Nov-2025 22:16:23 Asia/Taipei] === 開始報名流程 ===
+[02-Nov-2025 22:16:23 Asia/Taipei] Session account: student001
+[02-Nov-2025 22:16:23 Asia/Taipei] POST data: Array
+(
+)
+
+[02-Nov-2025 22:16:23 Asia/Taipei] JSON input: Array
+(
+    [eventId] => 106
+    [name] => 潘星穎
+    [class] => 資五忠
+    [email] => qqqqqq@gmail.com
+)
+
+[02-Nov-2025 22:16:23 Asia/Taipei] 解析後的數據 - activity_id: 106, name: 潘星穎, class: 資五忠, email: qqqqqq@gmail.com
+[02-Nov-2025 22:16:23 Asia/Taipei] 找到活動: Array
+(
+    [activity_id] => 106
+    [activity_name] => 攝影技巧工作坊
+    [activity_type] => workshop
+    [description] => 學習攝影基礎
+    [start_date] => 2025-11-08
+    [end_date] => 2025-11-09
+    [registration_start] => 2025-10-25 00:00:00
+    [registration_end] => 2025-11-07 23:59:59
+    [modify_deadline] => 2025-11-05 23:59:59
+    [max_participants] => 15
+    [current_participants] => 12
+    [location] => 藝術教室
+    [requirements] => 需自備相機
+    [status] => published
+    [created_by] => teacher001
+    [created_at] => 2025-10-20 10:00:00
+    [updated_at] => 2025-10-21 11:00:45
+)
+
+[02-Nov-2025 22:16:23 Asia/Taipei] 準備插入報名記錄...
+[02-Nov-2025 22:16:23 Asia/Taipei] 插入結果: 成功
+[02-Nov-2025 22:16:23 Asia/Taipei] 影響行數: 1
+[02-Nov-2025 22:16:23 Asia/Taipei] 報名成功，ID: 294
+[02-Nov-2025 22:16:23 Asia/Taipei] 更新參與人數完成
+[02-Nov-2025 22:16:38 Asia/Taipei] === 開始修改報名流程 ===
+[02-Nov-2025 22:16:38 Asia/Taipei] Session account: student001
+[02-Nov-2025 22:16:38 Asia/Taipei] Session student_name: not set
+[02-Nov-2025 22:16:38 Asia/Taipei] POST data: Array
+(
+)
+
+[02-Nov-2025 22:16:38 Asia/Taipei] GET data: Array
+(
+    [action] => update_registration
+)
+
+[02-Nov-2025 22:16:38 Asia/Taipei] JSON input: Array
+(
+    [id] => 294
+    [name] => 咪咪
+    [email] => xingyingpan412@gmail.com
+)
+
+[02-Nov-2025 22:16:38 Asia/Taipei] 解析後的數據 - id: 294, name: '咪咪', class: '', email: 'xingyingpan412@gmail.com'
+[02-Nov-2025 22:16:38 Asia/Taipei] 找到報名記錄: Array
+(
+    [registration_id] => 294
+    [activity_id] => 106
+    [student_number] => student001
+    [student_name] => 潘星穎
+    [student_class] => 資五忠
+    [registration_time] => 2025-11-02 22:16:23
+    [modified_time] => 
+    [status] => registered
+    [notes] => 
+    [modify_deadline] => 2025-11-05 23:59:59
+    [activity_name] => 攝影技巧工作坊
+)
+
+[02-Nov-2025 22:16:38 Asia/Taipei] 通過截止日期檢查 - 截止: 2025-11-05 23:59, 現在: 2025-11-02 22:16
+[02-Nov-2025 22:16:38 Asia/Taipei] 將更新姓名: 潘星穎 -> 咪咪
+[02-Nov-2025 22:16:38 Asia/Taipei] 執行 SQL: UPDATE registrations SET student_name = ?, modified_time = NOW() WHERE registration_id = ?
+[02-Nov-2025 22:16:38 Asia/Taipei] 參數值: Array
+(
+    [0] => 咪咪
+    [1] => 294
+)
+
+[02-Nov-2025 22:16:38 Asia/Taipei] 更新結果: 成功
+[02-Nov-2025 22:16:38 Asia/Taipei] 影響行數: 1
+[02-Nov-2025 22:16:38 Asia/Taipei] 修改成功！更新內容: 姓名: 潘星穎 -> 咪咪
+[02-Nov-2025 22:19:15 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762093155}
+[02-Nov-2025 22:22:32 Asia/Taipei] Checking session - {"user_id":10,"account":"student001","role":"student","login_time":1762093249}
+[02-Nov-2025 22:26:21 Asia/Taipei] Checking session - {"user_id":10,"account":"student001","role":"student","login_time":1762093249}
+[02-Nov-2025 22:28:28 Asia/Taipei] Checking session - {"user_id":10,"account":"student001","role":"student","login_time":1762093249}
+[02-Nov-2025 22:32:54 Asia/Taipei] Checking session - {"user_id":10,"account":"student001","role":"student","login_time":1762093918}
+[02-Nov-2025 22:33:36 Asia/Taipei] Checking session - {"user_id":10,"account":"student001","role":"student","login_time":1762093918}
+[02-Nov-2025 23:39:23 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762097962}
+[02-Nov-2025 23:39:41 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762097962}
+[02-Nov-2025 23:42:04 Asia/Taipei] Checking session - {"user_id":10,"account":"student001","role":"student","login_time":1762097999}
+[02-Nov-2025 17:27:21 Europe/Berlin] Database connection failed: SQLSTATE[HY000] [2002] 無法連線，因為目標電腦拒絕連線。
+[02-Nov-2025 17:27:23 Europe/Berlin] Database connection failed: SQLSTATE[HY000] [2002] 無法連線，因為目標電腦拒絕連線。
+[03-Nov-2025 00:35:53 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762101353}
+[03-Nov-2025 00:35:53 Asia/Taipei] getUsers - Success, found 12 users
+[03-Nov-2025 00:36:52 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762101412}
+[03-Nov-2025 00:36:52 Asia/Taipei] getUsers - Success, found 12 users
+[03-Nov-2025 00:41:22 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762101412}
+[03-Nov-2025 00:41:22 Asia/Taipei] getUsers - Success, found 11 users
+[03-Nov-2025 00:41:25 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762101412}
+[03-Nov-2025 00:41:25 Asia/Taipei] getUsers - Success, found 10 users
+[03-Nov-2025 00:41:28 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762101412}
+[03-Nov-2025 00:41:28 Asia/Taipei] getUsers - Success, found 9 users
+[03-Nov-2025 00:41:31 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762101412}
+[03-Nov-2025 00:41:31 Asia/Taipei] getUsers - Success, found 8 users
+[03-Nov-2025 00:41:41 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762101412}
+[03-Nov-2025 00:41:41 Asia/Taipei] getUsers - Success, found 8 users
+[03-Nov-2025 00:41:46 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762101412}
+[03-Nov-2025 00:41:46 Asia/Taipei] getUsers - Success, found 8 users
+[03-Nov-2025 00:41:52 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762101412}
+[03-Nov-2025 00:41:52 Asia/Taipei] getUsers - Success, found 7 users
+[03-Nov-2025 00:44:51 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762101412}
+[03-Nov-2025 00:44:51 Asia/Taipei] getUsers - Success, found 7 users
+[03-Nov-2025 00:45:04 Asia/Taipei] Login attempt - Account: admin, Role: admin
+[03-Nov-2025 00:45:04 Asia/Taipei] Account found - is_active: 1, stored_password: admin123
+[03-Nov-2025 00:45:04 Asia/Taipei] Login success - User: admin, Role: admin, Session ID: 9pndvc1depcldojfbefd74vt9v
+[03-Nov-2025 00:45:04 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762101904}
+[03-Nov-2025 00:45:04 Asia/Taipei] getUsers - Success, found 7 users
+[03-Nov-2025 00:45:31 Asia/Taipei] Login attempt - Account: 110534118, Role: student
+[03-Nov-2025 00:45:31 Asia/Taipei] Account found - is_active: 1, stored_password: a231
+[03-Nov-2025 00:45:31 Asia/Taipei] Login success - User: 110534118, Role: student, Session ID: pmrdctkgsqqve4de5qfu37kb2p
+[03-Nov-2025 00:45:54 Asia/Taipei] === 開始報名流程 ===
+[03-Nov-2025 00:45:54 Asia/Taipei] Session account: 110534118
+[03-Nov-2025 00:45:54 Asia/Taipei] POST data: Array
+(
+)
+
+[03-Nov-2025 00:45:54 Asia/Taipei] JSON input: Array
+(
+    [eventId] => 103
+    [name] => 潘星穎
+    [class] => 資五忠
+    [email] => 110534118@stu.ukn.edu.tw
+)
+
+[03-Nov-2025 00:45:54 Asia/Taipei] 解析後的數據 - activity_id: 103, name: 潘星穎, class: 資五忠, email: 110534118@stu.ukn.edu.tw
+[03-Nov-2025 00:45:54 Asia/Taipei] 找到活動: Array
+(
+    [activity_id] => 103
+    [activity_name] => 聖誕慶祝活動
+    [activity_type] => activity
+    [description] => 歡慶聖誕節
+    [start_date] => 2025-12-20
+    [end_date] => 2025-12-20
+    [registration_start] => 2025-12-01 00:00:00
+    [registration_end] => 2025-12-19 23:59:59
+    [modify_deadline] => 2025-12-17 23:59:59
+    [max_participants] => 60
+    [current_participants] => 29
+    [location] => 大禮堂
+    [requirements] => 歡迎全校師生參加
+    [status] => published
+    [created_by] => teacher001
+    [created_at] => 2025-11-20 10:00:00
+    [updated_at] => 2025-10-24 16:07:17
+)
+
+[03-Nov-2025 00:45:54 Asia/Taipei] 準備插入報名記錄...
+[03-Nov-2025 00:45:54 Asia/Taipei] 插入結果: 成功
+[03-Nov-2025 00:45:54 Asia/Taipei] 影響行數: 1
+[03-Nov-2025 00:45:54 Asia/Taipei] 報名成功，ID: 295
+[03-Nov-2025 00:45:54 Asia/Taipei] 更新參與人數完成
+[03-Nov-2025 12:10:40 Asia/Taipei] Checking session - {"user_id":4,"account":"110534118","role":"student","login_time":1762101931}
+[03-Nov-2025 12:10:55 Asia/Taipei] Checking session - {"user_id":4,"account":"110534118","role":"student","login_time":1762101931}
+[03-Nov-2025 12:10:56 Asia/Taipei] Checking session - {"user_id":4,"account":"110534118","role":"student","login_time":1762101931}
+[03-Nov-2025 12:10:56 Asia/Taipei] Checking session - {"user_id":4,"account":"110534118","role":"student","login_time":1762101931}
+[03-Nov-2025 12:10:56 Asia/Taipei] Checking session - {"user_id":4,"account":"110534118","role":"student","login_time":1762101931}
+[03-Nov-2025 12:10:56 Asia/Taipei] Checking session - {"user_id":4,"account":"110534118","role":"student","login_time":1762101931}
+[03-Nov-2025 12:10:56 Asia/Taipei] Checking session - {"user_id":4,"account":"110534118","role":"student","login_time":1762101931}
+[03-Nov-2025 12:10:56 Asia/Taipei] Checking session - {"user_id":4,"account":"110534118","role":"student","login_time":1762101931}
+[03-Nov-2025 12:10:58 Asia/Taipei] Checking session - {"user_id":4,"account":"110534118","role":"student","login_time":1762101931}
+[04-Nov-2025 08:41:38 Asia/Taipei] === 開始修改報名流程 ===
+[04-Nov-2025 08:41:38 Asia/Taipei] Session account: 110534118
+[04-Nov-2025 08:41:38 Asia/Taipei] Session student_name: not set
+[04-Nov-2025 08:41:38 Asia/Taipei] POST data: Array
+(
+)
+
+[04-Nov-2025 08:41:38 Asia/Taipei] GET data: Array
+(
+    [action] => update_registration
+)
+
+[04-Nov-2025 08:41:38 Asia/Taipei] JSON input: Array
+(
+    [id] => 295
+    [name] => 喵喵
+    [email] => xingyingpan412@gmail.com
+)
+
+[04-Nov-2025 08:41:38 Asia/Taipei] 解析後的數據 - id: 295, name: '喵喵', class: '', email: 'xingyingpan412@gmail.com'
+[04-Nov-2025 08:41:38 Asia/Taipei] 找到報名記錄: Array
+(
+    [registration_id] => 295
+    [activity_id] => 103
+    [student_number] => 110534118
+    [student_name] => 潘星穎
+    [student_class] => 資五忠
+    [registration_time] => 2025-11-03 00:45:54
+    [modified_time] => 
+    [status] => registered
+    [notes] => 
+    [modify_deadline] => 2025-12-17 23:59:59
+    [activity_name] => 聖誕慶祝活動
+)
+
+[04-Nov-2025 08:41:38 Asia/Taipei] 通過截止日期檢查 - 截止: 2025-12-17 23:59, 現在: 2025-11-04 08:41
+[04-Nov-2025 08:41:38 Asia/Taipei] 將更新姓名: 潘星穎 -> 喵喵
+[04-Nov-2025 08:41:39 Asia/Taipei] 執行 SQL: UPDATE registrations SET student_name = ?, modified_time = NOW() WHERE registration_id = ?
+[04-Nov-2025 08:41:39 Asia/Taipei] 參數值: Array
+(
+    [0] => 喵喵
+    [1] => 295
+)
+
+[04-Nov-2025 08:41:39 Asia/Taipei] 更新結果: 成功
+[04-Nov-2025 08:41:39 Asia/Taipei] 影響行數: 1
+[04-Nov-2025 08:41:39 Asia/Taipei] 修改成功！更新內容: 姓名: 潘星穎 -> 喵喵
+[04-Nov-2025 08:42:21 Asia/Taipei] === 開始報名流程 ===
+[04-Nov-2025 08:42:21 Asia/Taipei] Session account: 110534118
+[04-Nov-2025 08:42:21 Asia/Taipei] POST data: Array
+(
+)
+
+[04-Nov-2025 08:42:21 Asia/Taipei] JSON input: Array
+(
+    [eventId] => 103
+    [name] => 潘星穎
+    [class] => 資五忠
+    [email] => 110534118@stu.ukn.edu.tw
+)
+
+[04-Nov-2025 08:42:21 Asia/Taipei] 解析後的數據 - activity_id: 103, name: 潘星穎, class: 資五忠, email: 110534118@stu.ukn.edu.tw
+[04-Nov-2025 08:42:21 Asia/Taipei] 錯誤：已經報名過
+[04-Nov-2025 08:42:29 Asia/Taipei] === 開始報名流程 ===
+[04-Nov-2025 08:42:29 Asia/Taipei] Session account: 110534118
+[04-Nov-2025 08:42:29 Asia/Taipei] POST data: Array
+(
+)
+
+[04-Nov-2025 08:42:29 Asia/Taipei] JSON input: Array
+(
+    [eventId] => 112
+    [name] => 潘星穎
+    [class] => 資一忠
+    [email] => 110534118@stu.ukn.edu.tw
+)
+
+[04-Nov-2025 08:42:29 Asia/Taipei] 解析後的數據 - activity_id: 112, name: 潘星穎, class: 資一忠, email: 110534118@stu.ukn.edu.tw
+[04-Nov-2025 08:42:29 Asia/Taipei] 找到活動: Array
+(
+    [activity_id] => 112
+    [activity_name] => 環保永續講座
+    [activity_type] => seminar
+    [description] => 探討環境議題
+    [start_date] => 2025-11-18
+    [end_date] => 2025-11-18
+    [registration_start] => 2025-11-05 00:00:00
+    [registration_end] => 2025-11-17 23:59:59
+    [modify_deadline] => 2025-11-15 23:59:59
+    [max_participants] => 60
+    [current_participants] => 55
+    [location] => 演講廳
+    [requirements] => 無特殊要求
+    [status] => published
+    [created_by] => teacher001
+    [created_at] => 2025-11-01 10:00:00
+    [updated_at] => 2025-10-21 11:00:46
+)
+
+[04-Nov-2025 08:42:29 Asia/Taipei] 準備插入報名記錄...
+[04-Nov-2025 08:42:29 Asia/Taipei] 插入結果: 成功
+[04-Nov-2025 08:42:29 Asia/Taipei] 影響行數: 1
+[04-Nov-2025 08:42:29 Asia/Taipei] 報名成功，ID: 296
+[04-Nov-2025 08:42:29 Asia/Taipei] 更新參與人數完成
+[04-Nov-2025 19:41:01 Asia/Taipei] === 開始報名流程 ===
+[04-Nov-2025 19:41:01 Asia/Taipei] Session account: 110534118
+[04-Nov-2025 19:41:01 Asia/Taipei] POST data: Array
+(
+)
+
+[04-Nov-2025 19:41:01 Asia/Taipei] JSON input: Array
+(
+    [eventId] => 106
+    [name] => 潘星穎
+    [class] => 資五忠
+    [email] => ccc@gmail.com
+)
+
+[04-Nov-2025 19:41:01 Asia/Taipei] 解析後的數據 - activity_id: 106, name: 潘星穎, class: 資五忠, email: ccc@gmail.com
+[04-Nov-2025 19:41:01 Asia/Taipei] 找到活動: Array
+(
+    [activity_id] => 106
+    [activity_name] => 攝影技巧工作坊
+    [activity_type] => workshop
+    [description] => 學習攝影基礎
+    [start_date] => 2025-11-08
+    [end_date] => 2025-11-09
+    [registration_start] => 2025-10-25 00:00:00
+    [registration_end] => 2025-11-07 23:59:59
+    [modify_deadline] => 2025-11-05 23:59:59
+    [max_participants] => 15
+    [current_participants] => 14
+    [location] => 藝術教室
+    [requirements] => 需自備相機
+    [status] => published
+    [created_by] => teacher001
+    [created_at] => 2025-10-20 10:00:00
+    [updated_at] => 2025-11-02 22:16:23
+)
+
+[04-Nov-2025 19:41:01 Asia/Taipei] 準備插入報名記錄...
+[04-Nov-2025 19:41:01 Asia/Taipei] 插入結果: 成功
+[04-Nov-2025 19:41:01 Asia/Taipei] 影響行數: 1
+[04-Nov-2025 19:41:01 Asia/Taipei] 報名成功，ID: 297
+[04-Nov-2025 19:41:01 Asia/Taipei] 更新參與人數完成
+[05-Nov-2025 09:11:41 Asia/Taipei] Login attempt - Account: 110534118, Role: student
+[05-Nov-2025 09:11:41 Asia/Taipei] Account found - is_active: 1, stored_password: a231
+[05-Nov-2025 09:11:41 Asia/Taipei] Login success - User: 110534118, Role: student, Session ID: omavjmtpa3kjm2eiku3jsetkpe
+[05-Nov-2025 15:51:11 Asia/Taipei] Login attempt - Account: sciclub, Role: science_club
+[05-Nov-2025 15:51:11 Asia/Taipei] Account found - is_active: 1, stored_password: sciclub123
+[05-Nov-2025 15:51:11 Asia/Taipei] Login success - User: sciclub, Role: science_club, Session ID: husniihmnf8alcta5ao12gr8bi
+[05-Nov-2025 15:51:12 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762329071}
+[05-Nov-2025 15:55:12 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762329071}
+[05-Nov-2025 15:57:26 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762329071}
+[05-Nov-2025 15:57:27 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762329071}
+[05-Nov-2025 15:57:27 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762329071}
+[05-Nov-2025 15:57:27 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762329071}
+[06-Nov-2025 09:00:39 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762329071}
+[06-Nov-2025 09:01:19 Asia/Taipei] Login attempt - Account: sciclub, Role: science_club
+[06-Nov-2025 09:01:19 Asia/Taipei] Account found - is_active: 1, stored_password: sciclub123
+[06-Nov-2025 09:01:19 Asia/Taipei] Login success - User: sciclub, Role: science_club, Session ID: 57h2lil1eap0lj5o06l8ihh03r
+[06-Nov-2025 09:01:20 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762390879}
+[06-Nov-2025 09:01:47 Asia/Taipei] Login attempt - Account: t2541, Role: teacher
+[06-Nov-2025 09:01:47 Asia/Taipei] Login failed - Account not found: t2541
+[06-Nov-2025 09:02:12 Asia/Taipei] Login attempt - Account: admin, Role: admin
+[06-Nov-2025 09:02:12 Asia/Taipei] Account found - is_active: 1, stored_password: admin123
+[06-Nov-2025 09:02:12 Asia/Taipei] Login success - User: admin, Role: admin, Session ID: 7g00gp93qdlfgpvutvaj4sr3b3
+[06-Nov-2025 09:02:12 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762390932}
+[06-Nov-2025 09:02:12 Asia/Taipei] getUsers - Success, found 7 users
+[06-Nov-2025 09:03:26 Asia/Taipei] Login attempt - Account: 110534118, Role: student
+[06-Nov-2025 09:03:26 Asia/Taipei] Account found - is_active: 1, stored_password: a231
+[06-Nov-2025 09:03:26 Asia/Taipei] Login success - User: 110534118, Role: student, Session ID: o0tuv9obam1qtd4re9egf6vgpr
+[06-Nov-2025 10:05:06 Asia/Taipei] === 開始報名流程 ===
+[06-Nov-2025 10:05:06 Asia/Taipei] Session account: 110534118
+[06-Nov-2025 10:05:06 Asia/Taipei] POST data: Array
+(
+)
+
+[06-Nov-2025 10:05:06 Asia/Taipei] JSON input: Array
+(
+    [eventId] => 102
+    [name] => 潘星穎
+    [class] => 資五忠
+    [email] => 110534118@stu.ukn.edu.tw
+)
+
+[06-Nov-2025 10:05:06 Asia/Taipei] 解析後的數據 - activity_id: 102, name: 潘星穎, class: 資五忠, email: 110534118@stu.ukn.edu.tw
+[06-Nov-2025 10:05:06 Asia/Taipei] 找到活動: Array
+(
+    [activity_id] => 102
+    [activity_name] => 校外教學-博物館
+    [activity_type] => activity
+    [description] => 參觀科學展覽
+    [start_date] => 2025-11-28
+    [end_date] => 2025-11-28
+    [registration_start] => 2025-11-10 00:00:00
+    [registration_end] => 2025-11-27 23:59:59
+    [modify_deadline] => 2025-11-25 23:59:59
+    [max_participants] => 45
+    [current_participants] => 40
+    [location] => 科學博物館
+    [requirements] => 需繳交家長同意書
+    [status] => published
+    [created_by] => teacher001
+    [created_at] => 2025-11-05 10:00:00
+    [updated_at] => 2025-10-21 11:00:45
+)
+
+[06-Nov-2025 10:05:06 Asia/Taipei] 準備插入報名記錄...
+[06-Nov-2025 10:05:06 Asia/Taipei] 插入結果: 成功
+[06-Nov-2025 10:05:06 Asia/Taipei] 影響行數: 1
+[06-Nov-2025 10:05:06 Asia/Taipei] 報名成功，ID: 298
+[06-Nov-2025 10:05:06 Asia/Taipei] 更新參與人數完成
+[06-Nov-2025 10:51:47 Asia/Taipei] Login attempt - Account: 110534107, Role: student
+[06-Nov-2025 10:51:47 Asia/Taipei] Account found - is_active: 1, stored_password: f231
+[06-Nov-2025 10:51:47 Asia/Taipei] Login success - User: 110534107, Role: student, Session ID: 0o4vdj2ellp6u7do23h4os2k4a
+[06-Nov-2025 10:52:16 Asia/Taipei] Login attempt - Account: 110534118, Role: student
+[06-Nov-2025 10:52:16 Asia/Taipei] Account found - is_active: 1, stored_password: a231
+[06-Nov-2025 10:52:16 Asia/Taipei] Login success - User: 110534118, Role: student, Session ID: a7035utkksl19f8fck15i7b1ql
+[10-Nov-2025 10:34:30 Asia/Taipei] Login attempt - Account: sciclub, Role: science_club
+[10-Nov-2025 10:34:30 Asia/Taipei] Account found - is_active: 1, stored_password: sciclub123
+[10-Nov-2025 10:34:30 Asia/Taipei] Login success - User: sciclub, Role: science_club, Session ID: ft2b0c6ssvrunecv8ffqorhfmm
+[10-Nov-2025 10:34:30 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 10:36:07 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 10:36:07 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 10:36:07 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 10:36:07 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 10:36:07 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 10:36:08 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 10:52:27 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:05:58 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:05:58 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:05:59 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:05:59 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:06:00 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:06:00 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:06:00 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:06:00 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:06:01 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:08:06 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:08:39 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:08:56 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:08:57 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:15:26 Asia/Taipei] Checking session - {"user_id":5,"account":"sciclub","role":"science_club","login_time":1762742070}
+[10-Nov-2025 11:15:35 Asia/Taipei] Login attempt - Account: t2541, Role: science_club
+[10-Nov-2025 11:15:35 Asia/Taipei] Login failed - Account not found: t2541
+[10-Nov-2025 11:15:42 Asia/Taipei] Login attempt - Account: t2541, Role: science_club
+[10-Nov-2025 11:15:42 Asia/Taipei] Login failed - Account not found: t2541
+[10-Nov-2025 11:15:48 Asia/Taipei] Login attempt - Account: t2541, Role: science_club
+[10-Nov-2025 11:15:48 Asia/Taipei] Login failed - Account not found: t2541
+[10-Nov-2025 11:16:16 Asia/Taipei] Login attempt - Account: admin, Role: admin
+[10-Nov-2025 11:16:16 Asia/Taipei] Account found - is_active: 1, stored_password: admin123
+[10-Nov-2025 11:16:16 Asia/Taipei] Login success - User: admin, Role: admin, Session ID: jvtm8gj79j65es0r6cfjla1dfg
+[10-Nov-2025 11:16:16 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762744576}
+[10-Nov-2025 11:16:16 Asia/Taipei] getUsers - Success, found 7 users
+[10-Nov-2025 11:16:33 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762744576}
+[10-Nov-2025 11:16:33 Asia/Taipei] getUsers - Success, found 6 users
+[10-Nov-2025 11:21:57 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762744576}
+[10-Nov-2025 11:21:57 Asia/Taipei] getUsers - Success, found 6 users
+[10-Nov-2025 11:21:57 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762744576}
+[10-Nov-2025 11:21:57 Asia/Taipei] getUsers - Success, found 6 users
+[10-Nov-2025 11:21:58 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762744576}
+[10-Nov-2025 11:21:58 Asia/Taipei] getUsers - Success, found 6 users
+[10-Nov-2025 11:21:58 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762744576}
+[10-Nov-2025 11:21:58 Asia/Taipei] getUsers - Success, found 6 users
+[10-Nov-2025 11:21:58 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762744576}
+[10-Nov-2025 11:21:58 Asia/Taipei] getUsers - Success, found 6 users
+[10-Nov-2025 11:21:58 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762744576}
+[10-Nov-2025 11:21:58 Asia/Taipei] getUsers - Success, found 6 users
+[10-Nov-2025 11:21:58 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762744576}
+[10-Nov-2025 11:21:58 Asia/Taipei] getUsers - Success, found 6 users
+[10-Nov-2025 11:21:58 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1762744576}
+[10-Nov-2025 11:21:59 Asia/Taipei] getUsers - Success, found 6 users
+[10-Nov-2025 11:29:58 Asia/Taipei] Login attempt - Account: 110534118, Role: student
+[10-Nov-2025 11:29:58 Asia/Taipei] Account found - is_active: 1, stored_password: a231
+[10-Nov-2025 11:29:58 Asia/Taipei] Login success - User: 110534118, Role: student, Session ID: s9ic2r19qsma6013jniuomqe3h
