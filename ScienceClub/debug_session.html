@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Session Debugger</title>
+</head>
+
+<body>
+    <h1>Session Debugger</h1>
+    <p>Cookie: <span id="cookie">Loading...</span></p>
+    <p>API Check: <span id="apiResult">Checking...</span></p>
+    <button onclick="check()">Recheck</button>
+    <button onclick="window.location.href='login_science_club.html'">Go to Login</button>
+
+    <script>
+        document.getElementById('cookie').textContent = document.cookie || 'None';
+
+        async function check() {
+            try {
+                const response = await fetch('api.php?action=check_session');
+                const result = await response.json();
+                document.getElementById('apiResult').textContent = JSON.stringify(result, null, 2);
+            } catch (e) {
+                document.getElementById('apiResult').textContent = 'Error: ' + e.message;
+            }
+        }
+        check();
+    </script>
+</body>
+
+</html>

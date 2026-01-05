@@ -1,0 +1,80 @@
+[05-Jan-2026 02:15:12 Asia/Taipei] Checking session - {"user_id":1,"account":"admin","role":"admin","login_time":1767550257}
+[05-Jan-2026 02:16:38 Asia/Taipei] Checking session - {"user_id":1,"account":"admin","role":"admin","login_time":1767550257}
+[05-Jan-2026 02:18:13 Asia/Taipei] Checking session - {"user_id":1,"account":"admin","role":"admin","login_time":1767550257}
+[05-Jan-2026 02:19:19 Asia/Taipei] Checking session - {"user_id":1,"account":"admin","role":"admin","login_time":1767550257}
+[05-Jan-2026 02:19:29 Asia/Taipei] Login attempt - Account: admin, Role: auto-detect
+[05-Jan-2026 02:19:29 Asia/Taipei] Login failed - Password incorrect for account: admin
+[05-Jan-2026 02:19:31 Asia/Taipei] Login attempt - Account: admin, Role: auto-detect
+[05-Jan-2026 02:19:31 Asia/Taipei] Login success - User: admin, Role: admin, Session ID: 8d4c86184isdagh16apdlkpaqi
+[05-Jan-2026 02:19:31 Asia/Taipei] Checking session - {"user_id":1,"account":"admin","role":"admin","login_time":1767550771}
+[05-Jan-2026 02:19:31 Asia/Taipei] Checking session - {"user_id":1,"account":"admin","role":"admin","login_time":1767550771}
+[05-Jan-2026 02:19:31 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1767550771}
+[05-Jan-2026 02:19:31 Asia/Taipei] getUsers - Success, found 8 users
+[05-Jan-2026 02:19:53 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1767550771}
+[05-Jan-2026 02:19:53 Asia/Taipei] getUsers - Success, found 9 users
+[05-Jan-2026 02:20:14 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1767550771}
+[05-Jan-2026 02:20:14 Asia/Taipei] getUsers - Success, found 10 users
+[05-Jan-2026 02:20:20 Asia/Taipei] Login attempt - Account: test, Role: auto-detect
+[05-Jan-2026 02:20:20 Asia/Taipei] Login success - User: test, Role: science_club, Session ID: odkpubu3ec8u1qo29ibp5t14c1
+[05-Jan-2026 02:20:20 Asia/Taipei] Checking session - {"user_id":31,"account":"test","role":"science_club","login_time":1767550820}
+[05-Jan-2026 02:20:20 Asia/Taipei] Checking session - {"user_id":31,"account":"test","role":"science_club","login_time":1767550820}
+[05-Jan-2026 02:20:20 Asia/Taipei] Checking session - {"user_id":31,"account":"test","role":"science_club","login_time":1767550820}
+[05-Jan-2026 02:20:22 Asia/Taipei] Checking session - {"user_id":31,"account":"test","role":"science_club","login_time":1767550820}
+[05-Jan-2026 02:20:23 Asia/Taipei] Checking session - {"user_id":31,"account":"test","role":"science_club","login_time":1767550820}
+[05-Jan-2026 02:20:44 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\251231\ScienceClub\api.php on line 3768
+[05-Jan-2026 02:22:58 Asia/Taipei] Checking session - {"user_id":31,"account":"test","role":"science_club","login_time":1767550820}
+[05-Jan-2026 02:22:58 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\251231\ScienceClub\api.php on line 3768
+[05-Jan-2026 02:23:10 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\251231\ScienceClub\api.php on line 3768
+[05-Jan-2026 02:23:11 Asia/Taipei] Checking session - {"user_id":31,"account":"test","role":"science_club","login_time":1767550820}
+[05-Jan-2026 02:23:26 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\251231\ScienceClub\api.php on line 3768
+[05-Jan-2026 02:24:13 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\251231\ScienceClub\api.php on line 3768
+[05-Jan-2026 02:24:14 Asia/Taipei] Checking session - {"user_id":31,"account":"test","role":"science_club","login_time":1767550820}
+[05-Jan-2026 02:24:16 Asia/Taipei] Checking session - {"user_id":31,"account":"test","role":"science_club","login_time":1767550820}
+[05-Jan-2026 02:24:16 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\251231\ScienceClub\api.php on line 3768
+[05-Jan-2026 02:24:18 Asia/Taipei] Checking session - {"user_id":31,"account":"test","role":"science_club","login_time":1767550820}
+[05-Jan-2026 02:24:19 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\251231\ScienceClub\api.php on line 3768
+[05-Jan-2026 02:24:28 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\251231\ScienceClub\api.php on line 3768
+[05-Jan-2026 02:24:29 Asia/Taipei] Checking session - {"user_id":31,"account":"test","role":"science_club","login_time":1767550820}
+[05-Jan-2026 02:24:45 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\251231\ScienceClub\api.php on line 3768
+[05-Jan-2026 02:25:10 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\251231\ScienceClub\api.php on line 3768
+[05-Jan-2026 02:25:20 Asia/Taipei] Login attempt - Account: test1, Role: auto-detect
+[05-Jan-2026 02:25:20 Asia/Taipei] Login success - User: test1, Role: science_club, Session ID: 8k7lb5sq8gn8u1h9e8qahe0ihd
+[05-Jan-2026 02:25:20 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:25:20 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:25:20 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:25:21 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:25:28 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\251231\ScienceClub\api.php on line 3768
+[05-Jan-2026 02:31:51 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:35:54 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:36:18 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:37:41 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:38:21 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:39:19 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:39:30 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:43:47 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:47:10 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:47:21 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:55:38 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 02:57:35 Asia/Taipei] Checking session - {"user_id":32,"account":"test1","role":"science_club","login_time":1767551120}
+[05-Jan-2026 09:22:54 Asia/Taipei] Login attempt - Account: admin, Role: auto-detect
+[05-Jan-2026 09:22:54 Asia/Taipei] Login success - User: admin, Role: admin, Session ID: 1ck3cvhs4pugm36t2eb57bg978
+[05-Jan-2026 09:22:54 Asia/Taipei] Checking session - {"user_id":1,"account":"admin","role":"admin","login_time":1767576174}
+[05-Jan-2026 09:22:54 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1767576174}
+[05-Jan-2026 09:22:54 Asia/Taipei] getUsers - Error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 's.enrollment_year' in 'field list'
+[05-Jan-2026 09:22:54 Asia/Taipei] getUserInfo error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'scm.is_current' in 'field list'
+[05-Jan-2026 09:22:54 Asia/Taipei] Checking session - {"user_id":1,"account":"admin","role":"admin","login_time":1767576174}
+[05-Jan-2026 09:23:54 Asia/Taipei] Checking session - {"user_id":1,"account":"admin","role":"admin","login_time":1767576174}
+[05-Jan-2026 09:36:51 Asia/Taipei] Checking session - {"user_id":1,"account":"admin","role":"admin","login_time":1767576174}
+[05-Jan-2026 09:46:54 Asia/Taipei] Checking session - {"user_id":1,"account":"admin","role":"admin","login_time":1767576174}
+[05-Jan-2026 09:47:02 Asia/Taipei] Checking session - {"user_id":1,"account":"admin","role":"admin","login_time":1767576174}
+[05-Jan-2026 09:47:05 Asia/Taipei] addUser error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '33-4' for key 'PRIMARY'
+[05-Jan-2026 09:47:30 Asia/Taipei] getUsers called - Session: {"user_id":1,"account":"admin","role":"admin","login_time":1767576174}
+[05-Jan-2026 09:47:30 Asia/Taipei] getUsers - Success, found 11 users
+[05-Jan-2026 09:48:00 Asia/Taipei] Login attempt - Account: boy, Role: auto-detect
+[05-Jan-2026 09:48:00 Asia/Taipei] Login success - User: boy, Role: science_club, Session ID: jdrbagu7gkri0t1ijsg4tiotkl
+[05-Jan-2026 09:48:00 Asia/Taipei] Checking session - {"user_id":34,"account":"boy","role":"science_club","login_time":1767577680}
+[05-Jan-2026 09:48:00 Asia/Taipei] Checking session - {"user_id":34,"account":"boy","role":"science_club","login_time":1767577680}
+[05-Jan-2026 09:48:00 Asia/Taipei] Checking session - {"user_id":34,"account":"boy","role":"science_club","login_time":1767577680}
+[05-Jan-2026 09:48:03 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\ScienceClub\api.php on line 3768
+[05-Jan-2026 09:48:39 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\ScienceClub\api.php on line 3768
+[05-Jan-2026 09:49:12 Asia/Taipei] PHP Warning:  Undefined array key "position" in C:\xampp\htdocs\ScienceClub\api.php on line 3768

@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <title>權限管理</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&display=swap" rel="stylesheet">
+  <script src="auth-check.js"></script>
+  <style>
+    body,
+    html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #ff6b6b 0%, #c70039 100%);
+      height: 100%;
+    }
+
+    .header {
+      height: 70px;
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 100;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff6b6b 0%, #c70039 100%);
+    }
+
+    .header img.logo {
+      height: 50px;
+      cursor: pointer;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      position: relative;
+    }
+
+    .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff6b6b 0%, #c70039 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .avatar {
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ff6b6b 0%, #c70039 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      min-width: 60px;
+      transition: all 0.3s ease;
+    }
+
+    .avatar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 77, 77, 0.3);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 70px;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      display: none;
+      flex-direction: column;
+      min-width: 140px;
+      z-index: 200;
+      overflow: hidden;
+    }
+
+    .dropdown-menu a {
+      padding: 12px 18px;
+      text-decoration: none;
+      color: #333;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .dropdown-menu a:hover {
+      background: rgba(255, 77, 77, 0.1);
+      color: #ff4d4d;
+    }
+
+    .main {
+      display: flex;
+      height: calc(100% - 70px);
+    }
+
+    .sidebar {
+      width: 250px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      padding-top: 30px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #ff4d4d rgba(0, 0, 0, 0.1);
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 4px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background-color: #ff4d4d;
+      border-radius: 4px;
+    }
+
+    .menu a {
+      display: flex;
+      align-items: center;
+      padding: 15px 30px;
+      text-decoration: none;
+      color: #555;
+      font-size: 16px;
+      border-left: 4px solid transparent;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      color: #ff4d4d;
+      background: rgba(255, 77, 77, 0.1);
+      border-left: 4px solid #ff4d4d;
+    }
+
+    .menu a i {
+      margin-right: 15px;
+      font-size: 18px;
+    }
+
+    .content {
+      flex: 1;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      overflow-y: auto;
+    }
+
+    .content h2 {
+      color: #fff;
+      margin-bottom: 30px;
+      font-size: 32px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .content h2 i {
+      font-size: 36px;
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: white;
+    }
+
+    .stat-icon.admin {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .stat-icon.teacher {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .stat-icon.student {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .stat-icon.science_club {
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    }
+
+    .stat-info h3 {
+      margin: 0;
+      font-size: 14px;
+      color: #666;
+      font-weight: normal;
+    }
+
+    .stat-info p {
+      margin: 5px 0 0 0;
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .user-form {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+
+    .user-form h3 {
+      color: #ff4d4d;
+      margin-top: 0;
+      margin-bottom: 25px;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .user-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .user-form input,
+    .user-form select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 2px solid #e0e0e0;
+      font-size: 14px;
+      background: white;
+      box-sizing: border-box;
+    }
+
+    .user-form input:focus,
+    .user-form select:focus {
+      outline: none;
+      border-color: #ff4d4d;
+      box-shadow: 0 0 0 3px rgba(255, 77, 77, 0.1);
+    }
+
+    .user-form button {
+      background: linear-gradient(135deg, #ff6b6b 0%, #c70039 100%);
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-form button:hover {
+      opacity: 0.9;
+    }
+
+    .table-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .table-header h3 {
+      color: #333;
+      margin: 0;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      padding: 8px 35px 8px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 20px;
+      font-size: 14px;
+      width: 250px;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #ff4d4d;
+    }
+
+    .search-box i {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    th,
+    td {
+      padding: 15px 20px;
+      text-align: left;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    th {
+      background: linear-gradient(135deg, #ff6b6b 0%, #c70039 100%);
+      color: #fff;
+      font-weight: bold;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 77, 77, 0.05);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .role-badge.admin {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .role-badge.teacher {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+    }
+
+    .role-badge.student {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+    }
+
+    .role-badge.science_club {
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      color: white;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #fff;
+      margin-right: 8px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    .btn-edit {
+      background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+    }
+
+    .btn-delete {
+      background: linear-gradient(135deg, #c70039, #e63946);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+    }
+
+    .empty-state i {
+      font-size: 64px;
+      margin-bottom: 20px;
+      opacity: 0.3;
+    }
+
+    .empty-state p {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+    }
+
+    /* Modal 樣式 */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      animation: slideDown 0.3s;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h3 {
+      color: #ff4d4d;
+      margin: 0;
+    }
+
+    .close {
+      color: #aaa;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .close:hover {
+      color: #ff4d4d;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <img src="image/logo1.gif" alt="Logo" class="logo" onclick="location.href='admin_index.html'">
+    <div class="header-right">
+      <div class="icon"><i class="fas fa-bell"></i></div>
+      <div class="avatar" id="avatar" onclick="toggleMenu()">
+        <span id="accountText">載入中...</span>
+      </div>
+      <div id="userMenu" class="dropdown-menu">
+        <a href="#" onclick="handleLogoutLink(event)"><i class="fas fa-sign-out-alt" style="margin-right:8px;"></i>
+          登出</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="sidebar">
+      <div class="menu">
+        <a href="admin_index.html" class="active">
+          <i class="fas fa-user-shield"></i>權限設定
+        </a>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>
+        <i class="fas fa-users-cog"></i>
+        使用者管理
+      </h2>
+
+      <div class="stats-container">
+        <div class="stat-card">
+          <div class="stat-icon admin">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <div class="stat-info">
+            <h3>管理者</h3>
+            <p id="adminCount">0</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon teacher">
+            <i class="fas fa-chalkboard-teacher"></i>
+          </div>
+          <div class="stat-info">
+            <h3>教師</h3>
+            <p id="teacherCount">0</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon student">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <div class="stat-info">
+            <h3>學生</h3>
+            <p id="studentCount">0</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon science_club">
+            <i class="fas fa-flask"></i>
+          </div>
+          <div class="stat-info">
+            <h3>科學會</h3>
+            <p id="scienceClubCount">0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="user-form">
+        <h3>
+          <i class="fas fa-user-plus"></i>
+          新增使用者
+        </h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="username">
+              <i class="fas fa-user"></i> 帳號
+            </label>
+            <input type="text" id="username" placeholder="請輸入帳號">
+          </div>
+          <div class="form-group">
+            <label for="password">
+              <i class="fas fa-lock"></i> 密碼
+            </label>
+            <input type="password" id="password" placeholder="請輸入密碼">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="class">
+              <i class="fas fa-school"></i> 班級
+            </label>
+            <input type="text" id="class" placeholder="請輸入班級 (選填)">
+          </div>
+          <div class="form-group">
+            <label for="name">
+              <i class="fas fa-id-card"></i> 姓名
+            </label>
+            <input type="text" id="name" placeholder="請輸入姓名 (選填)">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">
+              <i class="fas fa-envelope"></i> Email
+            </label>
+            <input type="email" id="email" placeholder="請輸入Email (選填)">
+          </div>
+          <div class="form-group">
+            <label for="role">
+              <i class="fas fa-id-badge"></i> 身分角色
+            </label>
+            <select id="role" onchange="toggleGroupField()">
+              <option value="admin">管理者</option>
+              <option value="teacher">教師</option>
+              <option value="student" selected>學生</option>
+              <option value="science_club">科學會</option>
+            </select>
+          </div>
+          <div class="form-group" id="groupFieldContainer" style="display: none;">
+            <label for="scienceClubGroup">
+              <i class="fas fa-users"></i> 組別
+            </label>
+            <select id="scienceClubGroup">
+              <option value="">請選擇組別</option>
+            </select>
+            <div style="margin-top: 10px;">
+              <label for="isLeader"
+                style="display: inline-flex; align-items: center; cursor: pointer; margin-bottom: 0;">
+                <input type="checkbox" id="isLeader" value="1" style="width: auto; margin-right: 8px;">
+                <span style="font-weight: normal;">是否為組長</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group" id="enrollmentYearContainer" style="display: none;">
+            <label for="enrollmentYear">
+              <i class="fas fa-graduation-cap"></i> 入學年度
+            </label>
+            <input type="number" id="enrollmentYear" placeholder="請輸入入學年度（如：113）" min="100" max="200"
+              oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+          </div>
+        </div>
+        <button onclick="addUser()">
+          <i class="fas fa-plus-circle"></i>
+          新增使用者
+        </button>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header">
+          <h3>
+            <i class="fas fa-list"></i>
+            使用者列表
+          </h3>
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜尋使用者..." onkeyup="searchUsers()">
+            <i class="fas fa-search"></i>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table id="userTable">
+            <thead>
+              <tr>
+                <th><i class="fas fa-hashtag"></i> 編號</th>
+                <th><i class="fas fa-user"></i> 帳號</th>
+                <th><i class="fas fa-school"></i> 班級</th>
+                <th><i class="fas fa-id-card"></i> 姓名</th>
+                <th><i class="fas fa-envelope"></i> Email</th>
+                <th><i class="fas fa-graduation-cap"></i> 入學年度</th>
+                <th><i class="fas fa-id-badge"></i> 身分角色</th>
+                <th><i class="fas fa-cogs"></i> 操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="8">
+                  <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> 載入中...
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 編輯 Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fas fa-edit"></i> 編輯使用者</h3>
+        <span class="close" onclick="closeEditModal()">&times;</span>
+      </div>
+      <input type="hidden" id="editUserId">
+      <div class="form-group" style="margin-bottom: 15px;">
+        <label><i class="fas fa-user"></i> 帳號</label>
+        <input type="text" id="editUsername"
+          style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; box-sizing: border-box;">
+      </div>
+      <div class="form-group" style="margin-bottom: 15px;">
+        <label><i class="fas fa-lock"></i> 新密碼 (留空表示不修改)</label>
+        <input type="password" id="editPassword" placeholder="留空表示不修改密碼"
+          style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; box-sizing: border-box;">
+      </div>
+      <div class="form-group" style="margin-bottom: 15px;">
+        <label><i class="fas fa-school"></i> 班級</label>
+        <input type="text" id="editClass"
+          style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; box-sizing: border-box;">
+      </div>
+      <div class="form-group" style="margin-bottom: 15px;">
+        <label><i class="fas fa-id-card"></i> 姓名</label>
+        <input type="text" id="editName"
+          style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; box-sizing: border-box;">
+      </div>
+      <div class="form-group" style="margin-bottom: 15px;">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="editEmail"
+          style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; box-sizing: border-box;">
+      </div>
+      <div class="form-group" style="margin-bottom: 20px;">
+        <label><i class="fas fa-id-badge"></i> 角色</label>
+        <select id="editRole"
+          style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; box-sizing: border-box;"
+          onchange="toggleEditGroupField()">
+          <option value="admin">管理者</option>
+          <option value="teacher">教師</option>
+          <option value="student">學生</option>
+          <option value="science_club">科學會</option>
+        </select>
+      </div>
+      <div class="form-group" id="editGroupFieldContainer" style="margin-bottom: 20px; display: none;">
+        <label><i class="fas fa-users"></i> 組別</label>
+        <select id="editScienceClubGroup"
+          style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; box-sizing: border-box;">
+          <option value="">請選擇組別</option>
+        </select>
+      </div>
+      <div class="form-group" id="editEnrollmentYearContainer" style="margin-bottom: 20px; display: none;">
+        <label><i class="fas fa-graduation-cap"></i> 入學年度</label>
+        <input type="number" id="editEnrollmentYear" placeholder="請輸入入學年度（如：113）" min="100" max="200"
+          style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; box-sizing: border-box;"
+          oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+      </div>
+      <button onclick="saveEdit()"
+        style="background: linear-gradient(135deg, #ff6b6b 0%, #c70039 100%); color: white; border: none; padding: 12px 30px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold;">
+        <i class="fas fa-save"></i> 儲存修改
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // 頁面載入時檢查登入狀態
+    (async function checkAuth() {
+      try {
+        const response = await fetch('api.php?action=check_session');
+        const result = await response.json();
+
+        if (!result.success || result.data.role !== 'admin') {
+          alert('請先登入管理員帳號');
+          location.replace('login_admin.html');
+          return;
+        }
+      } catch (error) {
+        console.error('檢查登入狀態失敗:', error);
+        location.replace('login_admin.html');
+      }
+    })();
+
+    const API_URL = 'api.php';
+    const userTable = document.getElementById('userTable').querySelector('tbody');
+
+
+    const roleNames = {
+      admin: '管理者',
+      teacher: '教師',
+      student: '學生',
+      science_club: '科學會'
+    };
+
+    const roleIcons = {
+      admin: 'fa-user-shield',
+      teacher: 'fa-chalkboard-teacher',
+      student: 'fa-user-graduate',
+      science_club: 'fa-flask'
+    };
+
+    // 頁面載入時取得所有使用者
+    document.addEventListener('DOMContentLoaded', function () {
+      loadUsers();
+      loadStats();
+      loadScienceClubGroups();
+      toggleGroupField(); // Initialize visibility based on default selection
+    });
+
+    // 載入所有使用者
+    async function loadUsers() {
+      try {
+        const response = await fetch(`${API_URL}?action=get_users`);
+        const result = await response.json();
+
+        if (result.success) {
+          allUsers = result.data;
+          renderUsers(allUsers);
+        } else {
+          showError(result.message);
+        }
+      } catch (error) {
+        showError('載入失敗：' + error.message);
+      }
+    }
+
+    // 載入統計數據
+    async function loadStats() {
+      try {
+        const response = await fetch(`${API_URL}?action=get_user_stats`);
+        const result = await response.json();
+
+        if (result.success) {
+          document.getElementById('adminCount').textContent = result.data.admin || 0;
+          document.getElementById('teacherCount').textContent = result.data.teacher || 0;
+          document.getElementById('studentCount').textContent = result.data.student || 0;
+          document.getElementById('scienceClubCount').textContent = result.data.science_club || 0;
+        }
+      } catch (error) {
+        console.error('載入統計失敗：', error);
+      }
+    }
+
+    // 載入科學會組別
+    async function loadScienceClubGroups() {
+      try {
+        const response = await fetch(`${API_URL}?action=get_science_club_groups`);
+        const result = await response.json();
+
+        if (result.success) {
+          scienceClubGroups = result.data;
+          const groupSelect = document.getElementById('scienceClubGroup');
+          const editGroupSelect = document.getElementById('editScienceClubGroup');
+
+          scienceClubGroups.forEach(group => {
+            // Filter out 'Retired Cadre' (ID 99) if it exists, or based on name checking just in case
+            if (group.group_id == 99 || group.group_name.includes('卸任')) {
+              return;
+            }
+
+            // Add form
+            const option = document.createElement('option');
+            option.value = group.group_id;
+            option.textContent = group.group_name;
+            groupSelect.appendChild(option);
+
+            // Edit form
+            const editOption = document.createElement('option');
+            editOption.value = group.group_id;
+            editOption.textContent = group.group_name;
+            editGroupSelect.appendChild(editOption);
+          });
+        }
+      } catch (error) {
+        console.error('載入組別失敗：', error);
+      }
+    }
+
+    function toggleGroupField() {
+      const role = document.getElementById('role').value;
+      const groupContainer = document.getElementById('groupFieldContainer');
+      const enrollmentContainer = document.getElementById('enrollmentYearContainer');
+
+      if (role === 'science_club') {
+        groupContainer.style.display = 'block';
+      } else {
+        groupContainer.style.display = 'none';
+      }
+
+      if (role === 'student' || role === 'science_club') {
+        enrollmentContainer.style.display = 'block';
+      } else {
+        enrollmentContainer.style.display = 'none';
+      }
+    }
+
+    function toggleEditGroupField() {
+      const role = document.getElementById('editRole').value;
+      const groupContainer = document.getElementById('editGroupFieldContainer');
+      const enrollmentContainer = document.getElementById('editEnrollmentYearContainer');
+
+      if (role === 'science_club') {
+        groupContainer.style.display = 'block';
+      } else {
+        groupContainer.style.display = 'none';
+      }
+
+      if (role === 'student' || role === 'science_club') {
+        enrollmentContainer.style.display = 'block';
+      } else {
+        enrollmentContainer.style.display = 'none';
+      }
+    }
+
+    // 渲染使用者列表
+    function renderUsers(users) {
+      userTable.innerHTML = '';
+
+      if (users.length === 0) {
+        userTable.innerHTML = `
+          <tr>
+            <td colspan="8">
+              <div class="empty-state">
+                <i class="fas fa-users-slash"></i>
+                <p>目前沒有符合的使用者</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      users.forEach((user, index) => {
+        const row = document.createElement('tr');
+        const enrollmentYearDisplay = (user.role === 'student' || user.role === 'science_club') && user.enrollment_year
+          ? user.enrollment_year + ' 學年度' : '-';
+        row.innerHTML = `
+          <td><strong>#${user.id}</strong></td>
+          <td>
+            <i class="fas ${roleIcons[user.role]}" style="margin-right: 8px; color: #ff4d4d;"></i>
+            ${user.account}
+          </td>
+          <td>${user.class || '-'}</td>
+          <td>${user.name || '-'}</td>
+          <td>${user.email || '-'}</td>
+          <td>${enrollmentYearDisplay}</td>
+          <td>
+            <span class="role-badge ${user.role}">
+              <i class="fas ${roleIcons[user.role]}"></i>
+              ${roleNames[user.role]}
+              ${user.role === 'science_club' && user.group_name ? ` (${user.group_name})` : ''}
+            </span>
+          </td>
+          <td>
+            <button class="btn btn-edit" onclick="editUser(${user.id})">
+              <i class="fas fa-edit"></i> 編輯
+            </button>
+            <button class="btn btn-delete" onclick="deleteUser(${user.id}, '${user.account}')">
+              <i class="fas fa-trash-alt"></i> 刪除
+            </button>
+          </td>
+        `;
+        userTable.appendChild(row);
+      });
+    }
+
+    // 新增使用者
+    async function addUser() {
+      const account = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const userClass = document.getElementById('class').value.trim();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      const role = document.getElementById('role').value;
+      const groupId = document.getElementById('scienceClubGroup').value;
+      const enrollmentYear = document.getElementById('enrollmentYear').value.trim();
+
+      if (!account || !password) {
+        alert('請輸入帳號和密碼');
+        return;
+      }
+
+      try {
+        const formData = new FormData();
+        formData.append('account', account);
+        formData.append('password', password);
+        formData.append('class', userClass);
+        formData.append('name', name);
+        formData.append('email', email);
+
+        formData.append('role', role);
+        if (role === 'science_club') {
+          if (groupId) formData.append('group_id', groupId);
+          // 預設為候補幹部 (2)
+          formData.append('member_status', '2');
+
+          // Check if is leader
+          const isLeader = document.getElementById('isLeader').checked;
+          if (isLeader) {
+            formData.append('is_leader', '1');
+          }
+        }
+        if ((role === 'student' || role === 'science_club') && enrollmentYear) {
+          formData.append('enrollment_year', enrollmentYear);
+        }
+
+        const response = await fetch(`${API_URL}?action=add_user`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alert('✅ ' + result.message);
+          document.getElementById('username').value = '';
+          document.getElementById('password').value = '';
+          document.getElementById('class').value = '';
+          document.getElementById('name').value = '';
+          document.getElementById('email').value = '';
+          document.getElementById('enrollmentYear').value = '';
+
+          document.getElementById('role').value = 'student';
+          document.getElementById('scienceClubGroup').value = '';
+          if (document.getElementById('isLeader')) document.getElementById('isLeader').checked = false;
+          toggleGroupField(); // Reset visibility
+          loadUsers();
+          loadStats();
+        } else {
+          alert('❌ ' + result.message);
+        }
+      } catch (error) {
+        alert('❌ 新增失敗：' + error.message);
+      }
+    }
+
+    // 編輯使用者
+    function editUser(userId) {
+      const user = allUsers.find(u => u.id == userId);
+      if (!user) return;
+
+      document.getElementById('editUserId').value = user.id;
+      document.getElementById('editUsername').value = user.account;
+      document.getElementById('editClass').value = user.class || '';
+      document.getElementById('editName').value = user.name || '';
+      document.getElementById('editEmail').value = user.email || '';
+
+      document.getElementById('editRole').value = user.role;
+
+      // Handle group selection for edit
+      toggleEditGroupField(); // Show/hide based on loaded role
+      if (user.role === 'science_club') {
+        const groupSelect = document.getElementById('editScienceClubGroup');
+        groupSelect.value = user.group_id || '';
+      }
+
+      // Handle enrollment year
+      if (user.role === 'student' || user.role === 'science_club') {
+        document.getElementById('editEnrollmentYear').value = user.enrollment_year || '';
+      } else {
+        document.getElementById('editEnrollmentYear').value = '';
+      }
+
+      document.getElementById('editPassword').value = '';
+
+      document.getElementById('editModal').style.display = 'block';
+    }
+
+    // 儲存編輯
+    async function saveEdit() {
+      const id = document.getElementById('editUserId').value;
+      const account = document.getElementById('editUsername').value.trim();
+      const password = document.getElementById('editPassword').value.trim();
+      const userClass = document.getElementById('editClass').value.trim();
+      const name = document.getElementById('editName').value.trim();
+      const email = document.getElementById('editEmail').value.trim();
+
+      const role = document.getElementById('editRole').value;
+      const groupId = document.getElementById('editScienceClubGroup').value;
+
+      if (!account) {
+        alert('帳號不能為空');
+        return;
+      }
+
+      try {
+        const formData = new FormData();
+        formData.append('id', id);
+        formData.append('account', account);
+        formData.append('class', userClass);
+        formData.append('name', name);
+        formData.append('email', email);
+
+        formData.append('role', role);
+        if (role === 'science_club' && groupId) {
+          formData.append('group_id', groupId);
+        }
+
+        const enrollmentYear = document.getElementById('editEnrollmentYear').value.trim();
+        if ((role === 'student' || role === 'science_club') && enrollmentYear) {
+          formData.append('enrollment_year', enrollmentYear);
+        }
+
+        if (password) {
+          formData.append('password', password);
+        }
+
+        const response = await fetch(`${API_URL}?action=update_user`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alert('✅ ' + result.message);
+          closeEditModal();
+          loadUsers();
+          loadStats();
+        } else {
+          alert('❌ ' + result.message);
+        }
+      } catch (error) {
+        alert('❌ 更新失敗：' + error.message);
+      }
+    }
+
+    // 刪除使用者
+    async function deleteUser(userId, account) {
+      if (!confirm(`確定要刪除使用者 ${account}？`)) {
+        return;
+      }
+
+      try {
+        const formData = new FormData();
+        formData.append('id', userId);
+
+        const response = await fetch(`${API_URL}?action=delete_user`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alert('✅ ' + result.message);
+          loadUsers();
+          loadStats();
+        } else {
+          alert('❌ ' + result.message);
+        }
+      } catch (error) {
+        alert('❌ 刪除失敗：' + error.message);
+      }
+    }
+
+    // 搜尋使用者
+    function searchUsers() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = allUsers.filter(user =>
+        user.account.toLowerCase().includes(searchTerm) ||
+        (user.class && user.class.toLowerCase().includes(searchTerm)) ||
+        (user.name && user.name.toLowerCase().includes(searchTerm)) ||
+        (user.email && user.email.toLowerCase().includes(searchTerm)) ||
+        roleNames[user.role].includes(searchTerm)
+      );
+      renderUsers(filtered);
+    }
+
+    // 關閉編輯 Modal
+    function closeEditModal() {
+      document.getElementById('editModal').style.display = 'none';
+    }
+
+    // 點擊 Modal 外部關閉
+    window.onclick = function (event) {
+      const modal = document.getElementById('editModal');
+      if (event.target == modal) {
+        closeEditModal();
+      }
+    }
+
+    function toggleMenu() {
+      const menu = document.getElementById("userMenu");
+      menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+    }
+
+    function logout() {
+      performLogout('admin');
+    }
+
+    function handleLogoutLink(event) {
+      event.preventDefault();
+      logout();
+    }
+
+    function showError(message) {
+      userTable.innerHTML = `
+        <tr>
+          <td colspan="7">
+            <div class="empty-state">
+              <i class="fas fa-exclamation-triangle"></i>
+              <p>${message}</p>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+
+    // 載入用戶帳號資訊
+    async function loadUserAccount() {
+      try {
+        const response = await fetch("api.php?action=get_user_info");
+        const result = await response.json();
+
+        if (result.success && result.data) {
+          const accountText = document.getElementById("accountText");
+          if (accountText) {
+            accountText.textContent = result.data.account || '管理員';
+          }
+        } else {
+          const accountText = document.getElementById("accountText");
+          if (accountText) {
+            accountText.textContent = '管理員';
+          }
+        }
+      } catch (error) {
+        console.error("載入帳號失敗:", error);
+        const accountText = document.getElementById("accountText");
+        if (accountText) {
+          accountText.textContent = '管理員';
+        }
+      }
+    }
+
+    // 頁面載入時載入帳號
+    document.addEventListener("DOMContentLoaded", () => {
+      loadUserAccount();
+    });
+
+    document.addEventListener("click", (e) => {
+      const avatar = document.querySelector(".avatar");
+      const menu = document.getElementById("userMenu");
+      if (avatar && menu && !avatar.contains(e.target) && !menu.contains(e.target)) {
+        menu.style.display = "none";
+      }
+    });
+  </script>
+</body>
+
+</html>
